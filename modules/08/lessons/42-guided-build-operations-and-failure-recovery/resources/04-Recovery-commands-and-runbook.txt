@@ -1,0 +1,31 @@
+Data Engineering with Python, dbt and Airflow — Lesson 42: Guided build: Operations and failure recovery
+Resource: Recovery commands and runbook
+Purpose: Carry out the controlled interruption, narrowly scoped Airflow clear, and three saved database checks.
+
+Run terminal commands from the repository root. DATABASE_URL must already provide authenticated access to the same training PostgreSQL database as the Airflow connection; do not print or commit its value.
+
+Before triggering the DAG:
+mkdir -p operations/evidence
+psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -c 'CREATE SCHEMA IF NOT EXISTS recovery_lab; CREATE TABLE IF NOT EXISTS recovery_lab.reporting (source_sha256 text PRIMARY KEY, order_count bigint NOT NULL, order_total numeric(12, 2) NOT NULL);'
+touch dags/retail_recovery.fail
+
+Trigger one retail_recovery_lab run in Airflow. After extract_retail fails, save its failed-attempt log or identify the attempt in task history, then run:
+psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f operations/recovery_snapshot.sql > operations/evidence/failed.txt
+cat operations/evidence/failed.txt
+
+Confirm that the source file is unchanged and the failure is the controlled marker. Remove the marker from the shared DAG directory:
+rm dags/retail_recovery.fail
+test ! -e dags/retail_recovery.fail && echo marker-absent
+
+In Airflow, inspect all three task states in that same failed run. Clear extract_retail and its downstream check_retail and publish_retail tasks for that run only, including any downstream tasks already marked upstream_failed. Do not include upstream tasks, past/future runs or other DAGs. Clearing only the extraction task does not reliably reset terminal downstream states. Preserve the failed-attempt logs before clearing. When extract_retail, check_retail, and publish_retail have completed, run:
+psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f operations/recovery_snapshot.sql > operations/evidence/recovered.txt
+cat operations/evidence/recovered.txt
+
+For the deliberate repeat, clear extract_retail and its downstream tasks in that same run. Keep the marker absent and the CSV unchanged. After those tasks finish, run:
+psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f operations/recovery_snapshot.sql > operations/evidence/replay.txt
+cat operations/evidence/replay.txt
+diff -u operations/evidence/recovered.txt operations/evidence/replay.txt
+
+Interpret the evidence for a fresh, empty lab table: failed snapshot—one accepted order for the fixture fingerprint, total 12.50, no reporting row; recovered snapshot—three accepted orders, total 39.75, one reporting row with count three and total 39.75; replay snapshot—the same accepted and reporting values as recovered. The duplicate query should return no data rows throughout. If the lab has processed this fixture before, use its prior state as your baseline rather than deleting accepted rows.
+
+Verified course plan date: 2026-11-04

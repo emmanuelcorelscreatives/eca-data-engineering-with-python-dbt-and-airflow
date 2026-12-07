@@ -1,0 +1,32 @@
+version: 2
+sources:
+  - name: retail_raw
+    description: 'Accepted retail inputs owned by the retail ingestion team. Fixture rows are loaded into an isolated training schema.'
+    schema: retail_lesson24_raw
+    tables:
+      - name: order_lines
+        description: 'One accepted sales line per order_id and line_number; loaded_at records fixture load time.'
+        columns:
+          - name: order_id
+            description: 'Retail order identifier; not unique by itself.'
+          - name: line_number
+            description: 'Line identifier within one order.'
+          - name: order_date
+            description: 'Business date of the order.'
+          - name: product_id
+            description: 'Identifier of the sold product.'
+          - name: quantity
+            description: 'Number of units on the sales line.'
+          - name: unit_price
+            description: 'Price per unit before tax and discounts.'
+          - name: loaded_at
+            description: 'Timestamp when this fixture row was loaded.'
+      - name: products
+        description: 'Product reference input with one row per product_id; owned by the retail ingestion team.'
+        columns:
+          - name: product_id
+            description: 'Unique product identifier.'
+          - name: category
+            description: 'Reporting category for this product.'
+          - name: loaded_at
+            description: 'Timestamp when this fixture row was loaded.'

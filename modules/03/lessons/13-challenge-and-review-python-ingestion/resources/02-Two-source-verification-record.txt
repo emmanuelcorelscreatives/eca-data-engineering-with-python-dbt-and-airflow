@@ -1,0 +1,38 @@
+Data Engineering with Python, dbt and Airflow — Lesson 13: Challenge and review: Python ingestion
+Resource: Two-source verification record
+Purpose: Record the independent file-drop and controlled-API rerun decisions without treating the staged practice observations as job results.
+
+Allow approximately 85 minutes outside the video. Use your existing two-source ingestion job and its established source contracts. For each source, restore a known first valid state, process the same bounded source input twice, and export the accepted state after each attempt plus inspectable rejection evidence. Retain both run records and any failed comparisons. Do not edit exported observations to force a pass.
+
+FILE DROP
+Source-copy location: ____________________
+Source fingerprint from the bytes used by attempt 1: ____________________
+Source fingerprint from the bytes used by attempt 2: ____________________
+First run ID: ____________________  Repeat run ID: ____________________
+Accepted row count after first attempt: ______  After repeat: ______
+Accepted identifiers or row signatures compared: ____________________
+Malformed record location and raw value: ____________________
+Where the rejection, source identity, and reason can be inspected: ____________________
+Decision under your stated reject-retention rule: PASS / FAIL
+If failed, observed difference and job behavior responsible: ____________________
+Repair made in the job or evidence capture: ____________________
+Fresh rerun IDs and evidence locations after repair: ____________________
+Final decision and reason: ____________________
+
+CONTROLLED API BATCH
+Stable batch or response identity used by both attempts: ____________________
+Recorded fingerprint or equivalent identity of the captured response: ____________________
+First run ID: ____________________  Repeat run ID: ____________________
+Accepted row count after first attempt: ______  After repeat: ______
+Accepted identifiers or row signatures compared: ____________________
+Malformed item identifier or position and raw value: ____________________
+Where the rejection, response identity, and reason can be inspected: ____________________
+Decision under your stated reject-retention rule: PASS / FAIL
+If failed, observed difference and job behavior responsible: ____________________
+Repair made in the job or evidence capture: ____________________
+Fresh rerun IDs and evidence locations after repair: ____________________
+Final decision and reason: ____________________
+
+Keep the first failing evidence, the corrected-run evidence, and your final decision together. A matching accepted count alone is not a pass: compare accepted identities and confirm that every required bad record remains traceable.
+
+Verified course plan date: 2026-11-04

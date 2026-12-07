@@ -1,0 +1,160 @@
+Data Engineering with Python, dbt and Airflow — Lesson 6: Guided build: Platform contract and setup
+Resource: Platform skeleton files
+Purpose: Complete file contents for the local retail example. Add these files at the stated repository-relative paths.
+
+FILE: compose.yaml
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: retail
+      POSTGRES_DB: retail
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - warehouse_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U retail -d retail"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  airflow:
+    image: apache/airflow:3.3.2
+    command: standalone
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - airflow_home:/opt/airflow
+      - ./orchestration/dags:/opt/airflow/dags
+
+volumes:
+  warehouse_data:
+  airflow_home:
+
+FILE: .env.example
+POSTGRES_PASSWORD=replace_with_a_private_local_password
+
+ADD TO EXISTING FILE: .gitignore
+.env
+reports/setup-check.txt
+
+FILE: config/platform.json
+{
+  "sample_file": "data/incoming/orders_2026-11-03.csv",
+  "expected_header": [
+    "order_id",
+    "order_line_id",
+    "order_ts_utc",
+    "sku",
+    "quantity",
+    "unit_price_usd",
+    "store_id"
+  ],
+  "warehouse_identity": "retail|retail",
+  "product_api_url": "http://127.0.0.1:8000/v1/products"
+}
+
+FILE: contracts/retail.md
+# Local retail source contract
+
+This is a training example. The data engineering team owns this pipeline contract. The retail source owner supplies the daily order drop and controlled product source. Merchandising and finance consume the daily reporting output.
+
+## Order-line file
+- Grain: one row per order line; the pair (order_id, order_line_id) identifies a line.
+- Location: data/incoming/orders_YYYY-MM-DD.csv. The filename date is the order business date.
+- Arrival target: by 06:00 UTC on the day after that business date.
+- Encoding and format: UTF-8, comma-separated, with one header record in the exact order below.
+- Columns: order_id (required string); order_line_id (required string); order_ts_utc (required UTC timestamp in ISO 8601 form); sku (required string); quantity (positive integer); unit_price_usd (nonnegative decimal amount); store_id (required string).
+- This stage's recognizable example: data/incoming/orders_2026-11-03.csv. Recognizing its path and header does not validate its rows.
+
+## Controlled product API
+- Planned local endpoint: http://127.0.0.1:8000/v1/products.
+- Availability target: by 05:30 UTC daily for the day's product reference data.
+- Response shape: a JSON object with items (an array) and next_cursor (a string for another page, or null when finished).
+- Each item: sku (required stable string identifier); name (required string); category (required string); updated_at_utc (required UTC timestamp in ISO 8601 form).
+- The endpoint is an input contract; starting an API service is not part of this setup check.
+
+## Reporting expectation
+Daily reporting for an order business date should be available by 07:00 UTC on the following day. The file and API arrival targets leave time for processing; they are expectations to check against observed deliveries, not properties guaranteed by this repository.
+
+FILE: data/incoming/orders_2026-11-03.csv
+order_id,order_line_id,order_ts_utc,sku,quantity,unit_price_usd,store_id
+O-1001,1,2026-11-03T12:00:00Z,SKU-001,2,19.95,STORE-01
+
+FILE: scripts/check_setup.py
+import csv
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+settings = json.loads((ROOT / "config/platform.json").read_text(encoding="utf-8"))
+lines = []
+passed = True
+
+
+def record(name, expected, observed, ok):
+    global passed
+    passed = passed and ok
+    lines.append(
+        f"{name}: {'PASS' if ok else 'FAIL'}; expected={expected}; observed={observed}"
+    )
+
+
+def compose(*args):
+    try:
+        result = subprocess.run(
+            ["docker", "compose", *args],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+        output = result.stdout.strip() if result.returncode == 0 else result.stderr.strip()
+        return result.returncode, output
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return 1, str(error)
+
+
+sample = ROOT / settings["sample_file"]
+record("sample path", settings["sample_file"],
+       settings["sample_file"] if sample.is_file() else "missing", sample.is_file())
+
+try:
+    with sample.open(newline="", encoding="utf-8") as source:
+        actual_header = next(csv.reader(source), [])
+    header_observed = ",".join(actual_header)
+    header_ok = actual_header == settings["expected_header"]
+except (OSError, UnicodeError, csv.Error) as error:
+    header_observed = f"read error: {error}"
+    header_ok = False
+record("CSV header", ",".join(settings["expected_header"]),
+       header_observed, header_ok)
+
+status, output = compose("ps", "--status", "running", "--services")
+running = set(output.splitlines()) if status == 0 else set()
+record("Compose services", "airflow,db",
+       ",".join(sorted(running)) if status == 0 else f"command error: {output}",
+       status == 0 and {"airflow", "db"}.issubset(running))
+
+status, output = compose(
+    "exec", "-T", "db", "psql", "-U", "retail", "-d", "retail",
+    "-At", "-c", "SELECT current_database(), current_user();"
+)
+record("warehouse identity", settings["warehouse_identity"],
+       output if status == 0 else f"command error: {output}",
+       status == 0 and output == settings["warehouse_identity"])
+
+report = ROOT / "reports/setup-check.txt"
+report.parent.mkdir(parents=True, exist_ok=True)
+report.write_text("\n".join(lines) + "\n", encoding="utf-8")
+print("\n".join(lines))
+print(f"Report: {report.relative_to(ROOT)}")
+sys.exit(0 if passed else 1)
+
+
+Verified course plan date: 2026-11-04

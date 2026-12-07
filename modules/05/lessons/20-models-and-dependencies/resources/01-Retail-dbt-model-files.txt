@@ -1,0 +1,53 @@
+Data Engineering with Python, dbt and Airflow — Lesson 20: Models and dependencies
+Resource: Retail dbt model files
+Purpose: Copyable four-model example and commands for inspecting its upstream path; replace the two physical table names or columns where the established warehouse differs.
+
+File: models/staging/stg_order_lines.sql
+select
+    order_line_id,
+    order_id,
+    order_date,
+    product_id,
+    quantity,
+    unit_price
+from retail_stage.order_lines
+
+File: models/staging/stg_products.sql
+select
+    product_id,
+    product_name
+from retail_stage.products
+
+File: models/intermediate/int_order_lines_enriched.sql
+select
+    ol.order_line_id,
+    ol.order_id,
+    ol.order_date,
+    ol.product_id,
+    p.product_name,
+    ol.quantity,
+    ol.unit_price,
+    ol.quantity * ol.unit_price as line_gross_amount
+from {{ ref('stg_order_lines') }} as ol
+left join {{ ref('stg_products') }} as p
+    on ol.product_id = p.product_id
+
+File: models/reporting/rpt_daily_sales.sql
+select
+    order_date,
+    product_id,
+    product_name,
+    sum(quantity) as units_sold,
+    sum(line_gross_amount) as gross_sales_amount
+from {{ ref('int_order_lines_enriched') }}
+group by
+    order_date,
+    product_id,
+    product_name
+
+Run from the dbt project root:
+dbt parse
+dbt ls --select "+rpt_daily_sales" --resource-type model
+dbt run --select "+rpt_daily_sales"
+
+Verified course plan date: 2026-11-04

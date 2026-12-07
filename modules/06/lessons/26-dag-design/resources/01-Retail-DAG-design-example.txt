@@ -1,0 +1,35 @@
+Data Engineering with Python, dbt and Airflow — Lesson 26: DAG design
+Resource: Retail DAG design example
+Purpose: Provide the complete three-task DAG shown in the lesson; adapt the two command paths to the existing ingestion entrypoint and dbt project in the Airflow task environment.
+
+from datetime import datetime, timezone
+
+from airflow.sdk import DAG
+from airflow.providers.standard.operators.bash import BashOperator
+
+
+with DAG(
+    dag_id="retail_pipeline",
+    start_date=datetime(2025, 1, 1, tzinfo=timezone.utc),
+    schedule=None,
+    catchup=False,
+) as dag:
+    ingest = BashOperator(
+        task_id="ingest_retail",
+        bash_command="python /opt/airflow/ingestion/run.py",
+    )
+
+    transform = BashOperator(
+        task_id="build_retail_models",
+        bash_command="dbt run --project-dir /opt/airflow/dbt/retail",
+    )
+
+    quality = BashOperator(
+        task_id="check_retail_models",
+        bash_command="dbt test --project-dir /opt/airflow/dbt/retail",
+    )
+
+    ingest >> transform >> quality
+
+
+Verified course plan date: 2026-11-04

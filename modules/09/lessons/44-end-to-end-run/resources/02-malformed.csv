@@ -1,0 +1,10 @@
+Data Engineering with Python, dbt and Airflow — Lesson 44: End-to-end run
+Resource: malformed.csv
+Purpose: Second drop containing one valid order and one record with an invalid quantity.
+
+order_id,order_date,quantity,unit_price,updated_at
+R102,2026-10-01,1,7.00,2026-10-03T09:00:00Z
+R103,2026-10-01,oops,8.00,2026-10-03T09:00:00Z
+
+
+Verified course plan date: 2026-11-04

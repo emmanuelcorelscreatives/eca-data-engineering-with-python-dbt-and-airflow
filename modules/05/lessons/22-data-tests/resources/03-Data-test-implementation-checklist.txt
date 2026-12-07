@@ -1,0 +1,22 @@
+Data Engineering with Python, dbt and Airflow — Lesson 22: Data tests
+Resource: Data-test implementation checklist
+Purpose: Helps apply the lesson’s testing pattern to another dbt model without confusing structural and business assertions.
+
+[ ] State the model’s one-row grain.
+[ ] Identify the column or column combination that represents that grain.
+[ ] Add a unique test to the grain key.
+[ ] Add a not_null test when every row must have the key.
+[ ] Identify required child-to-parent references.
+[ ] Add a relationships test with the correct parent model and field.
+[ ] Keep a separate not_null test when the child key is mandatory.
+[ ] Write business rules as explicit valid boundaries before translating them into invalid conditions.
+[ ] Use a singular test when the rule combines columns or requires diagnostic context.
+[ ] Make the singular test return only violating rows.
+[ ] Select identifiers and offending values so failures are inspectable.
+[ ] Run dbt parse before executing new tests.
+[ ] Confirm the clean dataset passes.
+[ ] Introduce one controlled violation and confirm the intended test fails.
+[ ] Diagnose the returned row instead of relying only on the failure count.
+[ ] Remove the controlled violation and confirm the test suite passes again.
+
+Verified course plan date: 2026-11-04

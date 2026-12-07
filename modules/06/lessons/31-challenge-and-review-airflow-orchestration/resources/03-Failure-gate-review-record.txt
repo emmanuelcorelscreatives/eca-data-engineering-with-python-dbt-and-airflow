@@ -1,0 +1,37 @@
+Data Engineering with Python, dbt and Airflow — Lesson 31: Challenge and review: Airflow orchestration
+Resource: Failure-gate review record
+Purpose: A reusable record for checking the actual retail publication destination during independent practice.
+
+Allow approximately 90 minutes outside the video. For each run, fill in observed values rather than predicted ones.
+
+Retail Dag ID:
+Publication task ID:
+Reporting table or artifact:
+Precisely identified reporting slice:
+Result visible before the failure test:
+
+Unsafe or initial test — run ID:
+Unavailable input or injected prerequisite failure:
+Dependency path inspected:
+Failed-task state and log location:
+Transform state:
+Quality-check state:
+Publication-task state:
+Result visible after this run:
+
+Repair — changed dependency or trigger rule:
+Other required prerequisite paths checked:
+
+Blocked test — distinct run ID:
+Failed prerequisite and observed state:
+Publication-task state:
+Result visible after this run:
+Did the earlier valid result remain intact?
+
+Restored-input test — distinct run ID:
+Observed task order and states:
+Result visible after this run:
+
+Keep the initial failure, blocked-test, and restored-input run records. Conclude with the blocked run ID, the reporting destination and slice inspected, and whether a failed prerequisite produced any new published result.
+
+Verified course plan date: 2026-11-04

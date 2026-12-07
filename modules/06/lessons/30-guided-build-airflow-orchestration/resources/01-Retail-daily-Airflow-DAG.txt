@@ -1,0 +1,86 @@
+Data Engineering with Python, dbt and Airflow — Lesson 30: Guided build: Airflow orchestration
+Resource: Retail daily Airflow DAG
+Purpose: Complete DAG template to place in the existing Airflow DAG directory after matching its job paths, arguments, and dbt model selectors to the tested platform.
+
+# dags/retail_daily.py
+from datetime import datetime, timezone
+
+from airflow.sdk import DAG
+from airflow.timetables.interval import CronDataIntervalTimetable
+from airflow.providers.standard.operators.bash import BashOperator
+
+# Match these example paths and command-line options to your tested jobs.
+# The Airflow worker must be able to reach the jobs, drop, and dbt project.
+with DAG(
+    dag_id="retail_daily",
+    start_date=datetime(2026, 1, 1, tzinfo=timezone.utc),
+    schedule=CronDataIntervalTimetable("0 2 * * *", timezone="UTC"),
+    catchup=False,
+) as dag:
+    ready_file = BashOperator(
+        task_id="ready_file",
+        bash_command='test -f "/opt/airflow/retail/incoming/$RUN_DATE/orders.csv"',
+        env={"RUN_DATE": "{{ data_interval_start | ds }}"},
+        append_env=True,
+    )
+
+    ingest_file = BashOperator(
+        task_id="ingest_file",
+        bash_command=(
+            'set -euo pipefail; '
+            'python /opt/airflow/retail/ingestion/ingest_file.py '
+            '--source "/opt/airflow/retail/incoming/$RUN_DATE/orders.csv" '
+            '--run-id "$RUN_ID"'
+        ),
+        env={
+            "RUN_DATE": "{{ data_interval_start | ds }}",
+            "RUN_ID": "{{ run_id }}",
+        },
+        append_env=True,
+    )
+
+    ingest_api = BashOperator(
+        task_id="ingest_api",
+        bash_command=(
+            'set -euo pipefail; '
+            'python /opt/airflow/retail/ingestion/ingest_api.py '
+            '--date "$RUN_DATE" --run-id "$RUN_ID"'
+        ),
+        env={
+            "RUN_DATE": "{{ data_interval_start | ds }}",
+            "RUN_ID": "{{ run_id }}",
+        },
+        append_env=True,
+    )
+
+    build_core = BashOperator(
+        task_id="build_core",
+        bash_command=(
+            'set -euo pipefail; '
+            'dbt --project-dir /opt/airflow/retail/dbt run '
+            '--select path:models/staging path:models/intermediate'
+        ),
+    )
+
+    check_core = BashOperator(
+        task_id="check_core",
+        bash_command=(
+            'set -euo pipefail; '
+            'dbt --project-dir /opt/airflow/retail/dbt test '
+            '--select path:models/staging path:models/intermediate'
+        ),
+    )
+
+    publish_reporting = BashOperator(
+        task_id="publish_reporting",
+        bash_command=(
+            'set -euo pipefail; '
+            'dbt --project-dir /opt/airflow/retail/dbt build '
+            '--select path:models/reporting'
+        ),
+    )
+
+    ready_file >> [ingest_file, ingest_api] >> build_core >> check_core >> publish_reporting
+
+
+Verified course plan date: 2026-11-04

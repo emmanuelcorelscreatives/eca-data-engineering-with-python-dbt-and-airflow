@@ -1,0 +1,49 @@
+Data Engineering with Python, dbt and Airflow — Lesson 44: End-to-end run
+Resource: end-to-end-run-record.txt
+Purpose: Preserve actual results from each integrated run without replacing earlier evidence.
+
+Exercise setup
+Incoming directory from source contract: ____________________
+Integrated Airflow Dag identifier: ____________________
+Accepted-order relation: ____________________
+Reject relation: ____________________
+Current reporting relation: ____________________
+Controlled API fixture held constant: ____________________
+Exercise namespace or baseline check: ____________________
+
+Run 1 — normal.csv
+Source identity or fingerprint: ____________________
+Airflow run ID and final state: ____________________
+Accepted order identifiers observed: ____________________
+Rejected records observed: ____________________
+Saved reporting-query output location: ____________________
+Observed current rows for R100 and R101: ____________________
+Observed sum for those identifiers: ____________________
+Fixture expectation: two distinct orders; combined value 35.00.
+
+Run 2 — malformed.csv
+Source identity or fingerprint: ____________________
+Airflow run ID and final state: ____________________
+Newly accepted identifiers observed: ____________________
+R103 reject reason, original value, and source identity: ____________________
+Saved reject-query output location: ____________________
+Saved reporting-query output location: ____________________
+Observed current rows for R100, R101, R102, R103: ____________________
+Observed sum for valid sample identifiers: ____________________
+Fixture expectation: R102 adds 7.00; R103 is rejected; combined valid value 42.00.
+
+Run 3 — late.csv
+Source identity or fingerprint: ____________________
+Airflow run ID and final state: ____________________
+Saved reporting-query output location: ____________________
+Observed current R100 quantity and value: ____________________
+Observed distinct current-order count for R100, R101, R102: ____________________
+Observed sum for those identifiers: ____________________
+R103 still inspectable in reject store: ____________________
+Fixture expectation: one current R100 at 30.00; three distinct current orders; combined value 52.00.
+
+Evidence locations for all three source copies, run records, reject inspection, and reporting snapshots: ____________________
+Differences between observed results and fixture expectations, with task or table inspected: ____________________
+
+
+Verified course plan date: 2026-11-04

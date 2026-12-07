@@ -1,0 +1,20 @@
+Data Engineering with Python, dbt and Airflow — Lesson 21: Sources and freshness
+Resource: source_freshness_review
+Purpose: Supports a quick review of a source declaration before its freshness result is accepted.
+
+[ ] The logical source name is stable and readable.
+[ ] The database and schema identify the intended warehouse location.
+[ ] Each logical table maps to the correct physical identifier.
+[ ] Staging models use the source function rather than hard-coded raw relations.
+[ ] loaded_at_field represents warehouse arrival time rather than business event time.
+[ ] The arrival field is a timestamp with a consistent time zone.
+[ ] warn_after reflects the point at which lateness needs investigation.
+[ ] error_after reflects the maximum acceptable source age.
+[ ] Tables with different delivery cadences have separate thresholds.
+[ ] dbt parse completes without a source or YAML error.
+[ ] dbt ls --resource-type source includes every expected source table.
+[ ] The maximum loaded timestamp has been inspected directly.
+[ ] The freshness status agrees with the actual timestamp and configured thresholds.
+[ ] target/sources.json contains the structured result.
+
+Verified course plan date: 2026-11-04

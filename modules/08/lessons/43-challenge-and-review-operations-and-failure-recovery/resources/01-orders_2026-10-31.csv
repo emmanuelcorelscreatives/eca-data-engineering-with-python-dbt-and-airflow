@@ -1,0 +1,11 @@
+Data Engineering with Python, dbt and Airflow — Lesson 43: Challenge and review: Operations and failure recovery
+Resource: orders_2026-10-31.csv
+Purpose: Controlled three-line input for calculating recovery expectations independently of the warehouse.
+
+order_date,order_id,line_id,quantity,unit_price
+2026-10-31,O-101,1,2,10.00
+2026-10-31,O-101,2,1,5.00
+2026-10-31,O-102,1,3,7.00
+
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,11 @@
+Data Engineering with Python, dbt and Airflow — Lesson 18: Guided build: Warehouse staging and modeling
+Resource: PostgreSQL command references
+Purpose: Supporting documentation for the PostgreSQL behavior used by the runnable example.
+
+PostgreSQL documents primary-key uniqueness and non-null requirements, INSERT conflict handling, and persistent table comments. ([postgresql.org](https://www.postgresql.org/docs/current/sql-createtable.htm?utm_source=openai))
+
+Its numeric documentation covers exact arithmetic for monetary values; its aggregate documentation covers SUM and empty inputs. ([postgresql.org](https://www.postgresql.org/docs/current/datatype-numeric.html?trk=article-ssr-frontend-pulse_little-text-block&utm_source=openai))
+
+The psql documentation describes the -X, -f, and ON_ERROR_STOP options used in the commands. ([postgresql.org](https://www.postgresql.org/docs/current/app-psql.htm?utm_source=openai))
+
+Verified course plan date: 2026-11-04

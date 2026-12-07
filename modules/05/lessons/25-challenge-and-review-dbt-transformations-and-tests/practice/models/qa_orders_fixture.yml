@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: qa_orders_fixture
+    description: "Challenge-only model for proving the order key test."
+    columns:
+      - name: order_id
+        description: "Expected unique order identifier."
+      - name: customer_id
+        data_tests:
+          - unique

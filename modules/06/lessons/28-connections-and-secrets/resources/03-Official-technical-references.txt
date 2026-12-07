@@ -1,0 +1,10 @@
+Data Engineering with Python, dbt and Airflow — Lesson 28: Connections and secrets
+Resource: Official technical references
+Purpose: Reference points for the demonstrated connection lookup, task interface, and PostgreSQL privilege checks.
+
+Airflow connection storage, Admin form, and environment-variable lookup: ([airflow.apache.org](https://airflow.apache.org/docs/apache-airflow/stable/howto/connection.html?utm_source=openai))
+Airflow task decorators and PostgreSQL hook: ([airflow.apache.org](https://airflow.apache.org/docs/apache-airflow/stable/tutorial/taskflow.html?utm_source=openai))
+PostgreSQL privilege inquiry functions and parameterized hook queries: ([postgresql.org](https://www.postgresql.org/docs/current/functions-info.html?utm_source=openai))
+Airflow task-run interface and limitations of container environment variables for secrets: ([airflow.apache.org](https://airflow.apache.org/docs/apache-airflow/stable/ui.html?utm_source=openai))
+
+Verified course plan date: 2026-11-04

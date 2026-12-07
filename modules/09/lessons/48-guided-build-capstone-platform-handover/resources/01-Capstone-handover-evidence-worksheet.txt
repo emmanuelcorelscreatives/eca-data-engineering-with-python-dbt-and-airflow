@@ -1,0 +1,57 @@
+Data Engineering with Python, dbt and Airflow — Lesson 48: Guided build: Capstone platform handover
+Resource: Capstone handover evidence worksheet
+Purpose: Capture one connected run and its failure, correction, validation, and source-to-report evidence without inventing outcomes.
+
+Fill from actual repository files, commands, runs, and query results. Leave an observation blank until measured.
+
+Delivery identity
+- Repository location:
+- Code commit from git rev-parse HEAD:
+- Intended local changes, if any:
+- Platform configuration and operator-guide location:
+- Quality-report location:
+- Tested workload and known limits:
+
+Selected data
+- Contract and owner:
+- File source identifier, fingerprint, and configured drop location:
+- Controlled API batch identifier and provenance:
+- Landing-copy locations:
+- Chosen data-interval start and end:
+- Airflow Dag and corrected run identifier:
+- Actual execution start:
+
+Checks — for each, record expected condition; observed value or state; run identifier; evidence location; pass, fail, or not run.
+- Services started and warehouse connection checked:
+- File and API ingestion completed:
+- Accepted records by source:
+- Rejected records by source and inspectable reject location:
+- dbt build and named test outcomes:
+- Staged-to-report count comparison at matching grain:
+- Financial reconciliation for the same interval and refund treatment:
+- Reporting publication followed successful prerequisites:
+- Replay used unchanged source fingerprints:
+- Accepted identifiers, counts, and reporting totals checked after replay:
+
+Failure and correction
+- Failed run identifier and interval:
+- Failed task, observed error, and log location:
+- Downstream publication state in failed attempt:
+- Identified cause and correction performed:
+- Safe rerun procedure used and corrected run identifier:
+- Post-correction validation and location of evidence:
+
+One reporting-value trace
+- Reporting model, selected value, grain, and filter:
+- Upstream dbt models and build-result location:
+- Warehouse or staging record identifiers:
+- Landing-copy source identifier or fingerprint:
+- Airflow run and code commit responsible for the current value:
+
+Delivery decision
+- Ready for the defined local workload, or not ready:
+- Checks supporting the decision:
+- Unresolved failures or limits:
+- Operator-guide section for routine run and recovery:
+
+Verified course plan date: 2026-11-04

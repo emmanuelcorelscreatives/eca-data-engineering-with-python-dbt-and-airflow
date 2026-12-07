@@ -1,0 +1,54 @@
+Data Engineering with Python, dbt and Airflow — Lesson 47: Release evidence
+Resource: Release record starter
+Purpose: Copyable structure for documenting setup, operations, evidence, recovery, ownership, decisions, and limitations without inventing verification results.
+
+README.md — Start here
+Purpose: Retail file and controlled API inputs flow through ingestion and warehouse transformations to reporting tables.
+Scope: Local training environment; see limitations for tested boundaries.
+Read in order: docs/release/SETUP.md; docs/release/OPERATIONS.md; docs/release/EVIDENCE.md; docs/release/RECOVERY.md; docs/release/OWNERS.md; docs/release/LIMITATIONS.md.
+
+SETUP.md — Reproduce
+Release revision: PENDING
+Checked date and environment: PENDING
+Operating system; Docker Compose, Python, dbt, and Airflow versions: PENDING
+Prerequisites and source fixtures or approved source access: PENDING
+Configuration example and approved private credential source: PENDING
+1. Obtain the recorded revision and local configuration. Expected observation: PENDING.
+2. From the repository root, run docker compose config --quiet. Expected observation: configuration validation completes without an error; record the actual result.
+3. Run docker compose up -d. Expected observation: record the actual startup result.
+4. Run docker compose ps --all. Expected observation: identify each required service and its actual state.
+5. Run the repository's established warehouse connection check. Exact check and expected observation: PENDING.
+If multiple Compose files are required, add the actual file options to every Compose command. Do not share resolved configuration output, populated environment files, or secrets.
+
+OPERATIONS.md — Routine check
+Data interval: PENDING. Actual execution time: PENDING. Run identifier: PENDING.
+Confirm expected file drop and controlled API batch; inspect the Airflow run; inspect ingestion, dbt transformation and tests, quality checks, and reporting publication; compare accepted rows, rejects, freshness, and financial totals to established checks. Record actual values and evidence paths. Failed or delayed run: follow RECOVERY.md. Notification recipient and threshold location: PENDING.
+
+EVIDENCE.md — Release revision: PENDING. Uncommitted changes during checks: PENDING.
+For each row, record stage | revision | environment | checked date | input or fixture | interval and run identifier | check | result | evidence path.
+01 Contract and setup | PENDING
+02 Ingestion | PENDING
+03 Warehouse modeling | PENDING
+04 dbt | PENDING
+05 Orchestration | PENDING
+06 Reprocessing | PENDING
+07 Operations | PENDING
+08 Integrated handover | PENDING
+VERIFIED means a retained result supports the stated check in the stated environment. FAILED means retain a sanitized diagnostic. SIMULATED means identify the injected condition and observed behavior. PENDING means no result has been recorded. A link alone is not a result: the artifact must identify its run and relevant input.
+
+DECISIONS.md — Entry template
+Decision: PENDING. Reason: PENDING. Operational consequence: PENDING. Owner: PENDING. Revisit when: PENDING.
+
+RECOVERY.md — Safe failure response
+Record interval, run identifier, failing task, source-drop identity, and last known valid reporting output. Inspect task logs and input identity. Use only the repository's established safe-retry procedure; its location and approving role: PENDING. If retry safety is unknown, stop and escalate. After an approved retry, compare accepted-row counts, inspect rejects, verify the quality gate and resulting reporting tables, and retain the run evidence.
+
+OWNERS.md — Responsibility template
+For source contract, local setup, ingestion, dbt models, orchestration, quality checks, and reporting outputs, record accountable role, contact route, backup route, and incident location. Use UNASSIGNED rather than an invented owner.
+
+LIMITATIONS.md — Entry template
+Scope or condition: PENDING. Operational effect: PENDING. Workaround: PENDING. Owner: PENDING. Review or new-test trigger: PENDING.
+Assess whether local containers, controlled API inputs, fixture size, and simulated alerts limit the claims made in EVIDENCE.md. Include only limitations that actually apply.
+
+Command and behavior reference notes: Docker documents Compose configuration validation, detached startup, and service-state inspection. ([docs.docker.com](https://docs.docker.com/reference/cli/docker/compose/config?utm_source=openai)) Airflow documents data intervals and rerunning cleared task instances. ([airflow.apache.org](https://airflow.apache.org/docs/apache-airflow/stable/dag-run.html?utm_source=openai)) Git documents resolving HEAD to a revision. ([git-scm.com](https://git-scm.com/docs/git-rev-parse?utm_source=openai))
+
+Verified course plan date: 2026-11-04

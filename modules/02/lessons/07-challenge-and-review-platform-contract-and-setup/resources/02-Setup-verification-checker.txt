@@ -1,0 +1,60 @@
+Data Engineering with Python, dbt and Airflow — Lesson 7: Challenge and review: Platform contract and setup
+Resource: Setup verification checker
+Purpose: Checks the configured named drop and executes a PostgreSQL query through the example warehouse container; its output can be retained before and after the correction.
+
+Save the following as verify_setup.py in the repository root:
+
+from pathlib import Path
+import subprocess
+import sys
+
+lines = Path('.env').read_text(encoding='utf-8').splitlines()
+settings = dict(
+    line.split('=', 1)
+    for line in lines
+    if line and not line.lstrip().startswith('#') and '=' in line
+)
+if 'RETAIL_DROP_DIR' not in settings:
+    print('error=RETAIL_DROP_DIR is missing from .env')
+    sys.exit(1)
+
+drop = Path(settings['RETAIL_DROP_DIR'].strip()) / 'orders_2026-10-31.csv'
+print(f'configured_drop={drop}')
+print(f'drop_present={drop.is_file()}')
+if not drop.is_file():
+    sys.exit(1)
+
+command = [
+    'docker', 'compose', 'exec', '-T', 'warehouse',
+    'psql', '-U', 'retail', '-d', 'retail',
+    '-X', '-A', '-t', '-v', 'ON_ERROR_STOP=1',
+    '-c', 'SELECT current_database(), current_user, 1;'
+]
+result = subprocess.run(command, capture_output=True, text=True)
+if result.returncode != 0:
+    print(f'warehouse_error={result.stderr.strip()}')
+    sys.exit(1)
+print(f'warehouse_result={result.stdout.strip()}')
+if result.stdout.strip() != 'retail|retail|1':
+    sys.exit(1)
+print('setup_verified=true')
+
+Ubuntu shell commands from the repository root:
+mkdir -p verification
+python verify_setup.py > verification/setup_review_before.txt 2>&1; printf 'verification exit: %s\n' "$?"
+cat verification/setup_review_before.txt
+python -c "from pathlib import Path; print(Path('data/drops/retail/orders_2026-10-31.csv').is_file())"
+docker compose ps --all
+docker compose exec -T warehouse psql -U retail -d retail -X -A -t -v ON_ERROR_STOP=1 -c "SELECT current_database(), current_user, 1;"
+
+After correcting .env, run:
+python verify_setup.py > verification/setup_review_after.txt 2>&1; printf 'verification exit: %s\n' "$?"
+cat verification/setup_review_after.txt
+
+If the warehouse query fails, inspect without changing the source-drop setting on that basis:
+docker compose ps --all
+docker compose logs --tail=40 warehouse
+
+The checker runs psql inside the warehouse container. To claim that an application elsewhere can connect, separately test from that application's actual connection route. On Windows, the Python checker and Docker Compose commands can be run from PowerShell; the shell redirection and exit-status commands above are written for the demonstrated Ubuntu shell.
+
+Verified course plan date: 2026-11-04

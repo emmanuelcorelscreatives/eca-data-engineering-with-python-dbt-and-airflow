@@ -1,0 +1,89 @@
+Data Engineering with Python, dbt and Airflow — Lesson 49: Challenge and review: Capstone platform handover
+Resource: handover-review.txt
+Purpose: Record an independent operator’s failed-interval recovery, reporting verification, explanation, corrections, and handover decision.
+
+CAPSTONE HANDOVER REVIEW
+
+Submission and roles
+Submission or repository revision: ____________________
+Handover document and location: ____________________
+Operator guide and location: ____________________
+Quality report and location: ____________________
+Operator: ____________________  Reviewer: ____________________
+Review date and time zone: ____________________
+Documented platform access route used by operator: ____________________
+Undocumented help supplied, if any: ____________________
+
+Scenario and baseline — complete before making changes
+Workflow identifier: ____________________
+Failed run identifier: ____________________
+Data interval start: ____________________  Data interval end: ____________________
+Interval time zone: ____________________
+Starting run state: ____________________
+First failed task and its state: ____________________
+Publication task state before recovery: ____________________
+Failure evidence: task log and relevant line or excerpt: ____________________
+Expected reporting relations and documented grain: ____________________
+Expected checks or reconciliation rules, with their documented location: ____________________
+Prior valid outputs that must be preserved: ____________________
+
+Diagnosis and approved recovery
+Cause supported by observed evidence: ____________________
+Operator guide section used: ____________________
+Input or service confirmed for this interval: ____________________
+Correction performed under the guide: ____________________
+Reasons to pause or escalate considered: ____________________
+Other active run or shared-target conflict checked: ____________________
+Tasks proposed for clearing: ____________________
+Dependent tasks included and why: ____________________
+Upstream, past, and future runs excluded or included and why: ____________________
+Reviewer approval before confirming Clear: ____________________
+
+Observed rerun
+Clear action time and run identifier: ____________________
+Task states and attempt history after clearing: ____________________
+Quality-check state before publication: ____________________
+Publication state: ____________________
+Final run state: ____________________
+If blocked, new failure boundary and supporting log: ____________________
+Evidence location for the earlier failed attempt and rerun: ____________________
+
+Warehouse checks — use the submission’s tested queries and exact interval scope
+Warehouse connection named in handover: ____________________
+Reporting relation and schema verified against handover: ____________________
+Input count: expectation or rule __________ observed __________ query/evidence __________
+Accepted count: expectation or rule __________ observed __________ query/evidence __________
+Reject count: expectation or rule __________ observed __________ query/evidence __________
+Reporting row count: expectation or rule __________ observed __________ query/evidence __________
+Financial total: expectation or rule __________ observed __________ query/evidence __________
+Business-key duplicate check, if specified: expectation __________ observed __________ evidence __________
+Other required check: expectation __________ observed __________ evidence __________
+Unexplained differences: ____________________
+
+Reporting explanation and trace
+Selected reporting relation and interval filter: ____________________
+Selected row identifier or grouping values: ____________________
+Meaning of one row, including documented grain: ____________________
+Business key or grouping columns: ____________________
+Measure and intended reporting consumer: ____________________
+Report query or reporting model: ____________________
+Transformation dependencies and version used: ____________________
+Warehouse input: ____________________
+Source drop or controlled API batch and retained provenance: ____________________
+Relevant rejects or late records: ____________________
+Evidence that supports this value, or unresolved question: ____________________
+
+Limits, corrections, and decision
+Freshness expectation: ____________________
+Known limitation affecting this interval or result: ____________________
+Escalation needed, if any: ____________________
+Original operator observation or point of uncertainty: ____________________
+Document, check, or instruction changed in response: ____________________
+Repeat-step evidence after correction: ____________________
+Decision — PASS or BLOCKED: ____________________
+Reasons and missing evidence, if blocked: ____________________
+Reviewer and operator acknowledgement: ____________________
+
+Independent review time plan: 10 minutes for handover and scenario; 10 for run identification and diagnosis; 25 for documented correction and rerun; 20 for warehouse checks and value trace; 10 for limits; 10 for corrections and decision. Total: 85 minutes.
+
+Verified course plan date: 2026-11-04

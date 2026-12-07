@@ -1,0 +1,7 @@
+Data Engineering with Python, dbt and Airflow — Lesson 34: Schema evolution
+Resource: Python implementation references
+Purpose: Source notes for the standard-library behavior used by the runnable exercise; not spoken lesson copy.
+
+Python’s csv.DictReader takes field names from the first row when none are supplied and exposes them as fieldnames. ([docs.python.org](https://docs.python.org/3/library/csv.html?highlight=csv&utm_source=openai)) Reading the file with newline="" follows the csv module’s file-handling guidance. ([docs.python.org](https://docs.python.org/3/library/csv.html?highlight=database&utm_source=openai)) The utf-8-sig decoder skips an initial UTF-8 signature if one is present. ([docs.python.org](https://docs.python.org/3/library/codecs.html?highlight=utf+8+sig&utm_source=openai)) Decimal supports construction from strings and an is_finite check, while invalid decimal operations can raise InvalidOperation. ([docs.python.org](https://docs.python.org/3.11/library/decimal.html?utm_source=openai)) date.fromisoformat parses date strings; the exercise additionally compares the parsed date’s isoformat output to enforce its selected written form. ([docs.python.org](https://docs.python.org/3/library/datetime.html?utm_source=openai)) A zero sys.exit status indicates successful termination to a shell, while a nonzero status indicates abnormal termination. ([docs.python.org](https://docs.python.org/3.12/library/sys.html?utm_source=openai))
+
+Verified course plan date: 2026-11-04

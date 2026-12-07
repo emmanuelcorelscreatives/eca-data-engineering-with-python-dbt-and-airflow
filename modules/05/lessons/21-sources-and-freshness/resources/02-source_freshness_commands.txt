@@ -1,0 +1,20 @@
+Data Engineering with Python, dbt and Airflow — Lesson 21: Sources and freshness
+Resource: source_freshness_commands
+Purpose: Collects the commands for validating source declarations, inspecting real arrival timestamps and evaluating freshness.
+
+dbt --version
+
+dbt parse
+
+dbt ls --resource-type source
+
+dbt show --inline "select max(ingested_at) as latest_loaded_at from {{ source('retail_raw', 'orders') }}"
+
+dbt show --inline "select max(ingested_at) as latest_loaded_at from {{ source('retail_raw', 'product_catalog') }}"
+
+dbt source freshness --select source:retail_raw
+
+# dbt v2 equivalent on a supported data platform:
+dbt freshness --resource-type source --select source:retail_raw
+
+Verified course plan date: 2026-11-04

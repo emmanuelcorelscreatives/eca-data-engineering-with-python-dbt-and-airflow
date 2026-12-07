@@ -1,0 +1,34 @@
+Data Engineering with Python, dbt and Airflow — Lesson 25: Challenge and review: dbt transformations and tests
+Resource: dbt negative-test review checklist
+Purpose: Supports review of the demonstrated duplicate test and the independent broken-relationship practice build.
+
+DUPLICATE DEMONSTRATION
+[ ] The expected business assertion was written down before execution.
+[ ] The negative fixture contains exactly one intended rule violation.
+[ ] The negative fixture retains duplicate order_id 1002.
+[ ] All customer_id values in the negative fixture are unique.
+[ ] The initial passing result is recognized as evidence of a misconfigured assertion.
+[ ] The unique test is corrected so it is attached to order_id.
+[ ] The corrected test fails against the negative fixture.
+[ ] The diagnostic query returns order_id 1002 with row_count 2.
+[ ] The failed target/run_results.json is preserved as evidence/duplicate_test_failed.json.
+[ ] The negative fixture remains unchanged and available for reproduction.
+[ ] The model is switched to the clean fixture without changing the test definition.
+[ ] The same unique test passes against the clean fixture.
+[ ] The passing target/run_results.json is preserved as evidence/duplicate_test_passed.json.
+
+INDEPENDENT RELATIONSHIP CHALLENGE — APPROXIMATELY 90 MINUTES
+[ ] Create a small parent-customer fixture with stable customer identifiers.
+[ ] Create a child-order negative fixture containing one non-null customer identifier absent from the parent.
+[ ] Create a separate clean child fixture in which every customer identifier exists in the parent.
+[ ] Build a focused dbt model for the relationship challenge.
+[ ] State which relationships assertion should fail before running it.
+[ ] Confirm that the test is attached to the child customer key and references the intended parent key.
+[ ] Run the negative case and preserve the failed result artifact.
+[ ] Query the model to identify the orphaned customer identifier.
+[ ] Switch the controlled input to the clean child fixture without weakening the assertion.
+[ ] Rerun the same assertion and preserve the passing result artifact.
+[ ] Leave both fixtures, the corrected test, and both result artifacts reproducible in the repository.
+
+
+Verified course plan date: 2026-11-04

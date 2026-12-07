@@ -1,0 +1,11 @@
+Data Engineering with Python, dbt and Airflow — Lesson 4: Local platform
+Resource: Pinned Python and dbt tool image
+Purpose: Complete on-demand tool image definition to save as Dockerfile.tools.
+
+Save as Dockerfile.tools:
+
+FROM python:3.11.11-slim
+RUN python -m pip install --no-cache-dir "dbt-core==1.9.0" "dbt-postgres==1.9.0" "psycopg2-binary==2.9.10"
+
+
+Verified course plan date: 2026-11-04

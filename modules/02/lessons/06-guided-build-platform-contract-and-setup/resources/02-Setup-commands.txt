@@ -1,0 +1,25 @@
+Data Engineering with Python, dbt and Airflow — Lesson 6: Guided build: Platform contract and setup
+Resource: Setup commands
+Purpose: Run from the repository root after adding the skeleton files.
+
+Windows PowerShell:
+Copy-Item .env.example .env
+# Edit .env and replace its example password with a private local value.
+docker compose config --quiet
+docker compose up -d --wait --wait-timeout 180
+docker compose ps
+docker compose exec -T db psql -U retail -d retail -At -c "SELECT current_database(), current_user();"
+python scripts/check_setup.py
+
+macOS or Linux shell:
+cp .env.example .env
+# Edit .env and replace its example password with a private local value.
+docker compose config --quiet
+docker compose up -d --wait --wait-timeout 180
+docker compose ps
+docker compose exec -T db psql -U retail -d retail -At -c "SELECT current_database(), current_user();"
+python3 scripts/check_setup.py
+
+Inspect the actual output and reports/setup-check.txt. The checker exits with a nonzero status if any of its four comparisons fails.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,11 @@
+Data Engineering with Python, dbt and Airflow — Lesson 36: Guided build: Backfills and schema change
+Resource: resources/late_orders_2026-10-14.csv
+Purpose: Immutable example of a complete historical snapshot with a correction and a late order.
+
+order_id,sold_on,amount
+O-101,2026-10-14,40.00
+O-102,2026-10-14,30.00
+O-103,2026-10-14,15.00
+
+
+Verified course plan date: 2026-11-04

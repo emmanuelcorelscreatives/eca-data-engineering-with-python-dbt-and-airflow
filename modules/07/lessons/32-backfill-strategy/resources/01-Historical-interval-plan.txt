@@ -1,0 +1,31 @@
+Data Engineering with Python, dbt and Airflow — Lesson 32: Backfill strategy
+Resource: Historical interval plan
+Purpose: Reusable record for selecting a bounded interval and preserving the evidence needed before a rerun. Airflow assigns scheduled runs data intervals and uses the logical date to identify their start. ([airflow.apache.org](https://airflow.apache.org/docs/apache-airflow/stable/dag-run.html?utm_source=openai))
+
+DAG identifier:
+Schedule and timezone:
+Reason for correction:
+New or corrected source drop:
+Record timestamps checked:
+Logical date from:
+Logical date to, inclusive:
+Data interval start, inclusive:
+Data interval end, exclusive:
+Affected reporting outputs and dates:
+Outputs expected to remain unchanged:
+Original run ID and state:
+Existing landed source identifiers or fingerprints:
+New drop identifier or fingerprint:
+Accepted rows before:
+Rejects before:
+Published value before:
+Publication version or timestamp before:
+Reprocessing behavior and reason:
+Maximum active backfill runs:
+Dry-run dates actually observed:
+Expected result after checked publication:
+Actual run ID and state:
+Actual affected output after:
+Unexpected changes requiring investigation:
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,11 @@
+Data Engineering with Python, dbt and Airflow — Lesson 9: Landing zones
+Resource: incoming/orders_updated.csv
+Purpose: Second synthetic delivery from the same logical upstream file location.
+
+order_id,store_id,order_date,amount
+1001,12,2026-11-01,24.50
+1002,12,2026-11-01,8.00
+1003,14,2026-11-02,15.25
+
+
+Verified course plan date: 2026-11-04

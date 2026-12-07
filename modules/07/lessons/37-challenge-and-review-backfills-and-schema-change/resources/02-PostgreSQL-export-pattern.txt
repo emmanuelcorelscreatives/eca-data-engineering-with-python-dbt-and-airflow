@@ -1,0 +1,18 @@
+Data Engineering with Python, dbt and Airflow — Lesson 37: Challenge and review: Backfills and schema change
+Resource: PostgreSQL export pattern
+Purpose: Client-side CSV export pattern for taking comparable reporting snapshots. Adapt the example table and column expressions to the established warehouse before execution.
+
+Run each export at its indicated point in the two-drop review, not back-to-back after both drops. Set DATABASE_URL through your existing connection setup; do not put a password into these commands. Replace reporting.order_facts and, if needed, its three column expressions with your actual reporting target. Keep the selected names, dates, and ORDER BY identical across captures.
+
+Before the historical correction:
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "\copy (SELECT order_id, order_date, net_amount FROM reporting.order_facts WHERE order_date IN ('2026-10-03', '2026-10-04') ORDER BY order_id) TO 'review/before.csv' WITH (FORMAT csv, HEADER true)"
+
+After the historical correction:
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "\copy (SELECT order_id, order_date, net_amount FROM reporting.order_facts WHERE order_date IN ('2026-10-03', '2026-10-04') ORDER BY order_id) TO 'review/after.csv' WITH (FORMAT csv, HEADER true)"
+
+After the incompatible drop has stopped:
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "\copy (SELECT order_id, order_date, net_amount FROM reporting.order_facts WHERE order_date IN ('2026-10-03', '2026-10-04') ORDER BY order_id) TO 'review/post_failure.csv' WITH (FORMAT csv, HEADER true)"
+
+These dates and the table name are a training example, not asserted names for your platform. For an independent case, substitute the dates of the corrected order and the unaffected comparison slice. Retain a separate expected.csv prepared before judging the after export. The supplied verifier assumes exactly one existing order changes amount without changing its key or business date.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,67 @@
+Data Engineering with Python, dbt and Airflow — Lesson 35: Concurrency
+Resource: Shared-target concurrency practice
+Purpose: Reproduce the normal-run and historical-run contention in two PostgreSQL sessions connected to one writable scratch database.
+
+Run the setup once in session A, in a scratch database:
+CREATE SCHEMA IF NOT EXISTS concurrency_lab;
+CREATE TABLE concurrency_lab.retail_daily_sales_demo (
+    sales_date date NOT NULL,
+    store_id integer NOT NULL,
+    net_sales numeric(12,2) NOT NULL,
+    PRIMARY KEY (sales_date, store_id)
+);
+INSERT INTO concurrency_lab.retail_daily_sales_demo (sales_date, store_id, net_sales)
+VALUES ('2026-10-31', 1, 80.00), ('2026-11-03', 1, 120.00);
+SELECT sales_date, store_id, net_sales
+FROM concurrency_lab.retail_daily_sales_demo
+ORDER BY sales_date, store_id;
+
+Session A — normal run. Leave this transaction open after the SELECT:
+BEGIN;
+SET LOCAL lock_timeout = '2s';
+SELECT pg_advisory_xact_lock(4500, 35);
+INSERT INTO concurrency_lab.retail_daily_sales_demo (sales_date, store_id, net_sales)
+VALUES ('2026-11-03', 1, 125.00)
+ON CONFLICT (sales_date, store_id)
+DO UPDATE SET net_sales = EXCLUDED.net_sales;
+SELECT sales_date, store_id, net_sales
+FROM concurrency_lab.retail_daily_sales_demo
+ORDER BY sales_date, store_id;
+
+Session B — historical run, while A is still open. The lock request should time out. Do not upsert in this failed transaction:
+BEGIN;
+SET LOCAL lock_timeout = '2s';
+SELECT sales_date, store_id, net_sales
+FROM concurrency_lab.retail_daily_sales_demo
+ORDER BY sales_date, store_id;
+SELECT pg_advisory_xact_lock(4500, 35);
+ROLLBACK;
+
+Session A — finish the normal run:
+COMMIT;
+
+Session B — inspect the committed normal result, then retry the historical run:
+SELECT sales_date, store_id, net_sales
+FROM concurrency_lab.retail_daily_sales_demo
+ORDER BY sales_date, store_id;
+SELECT COUNT(*) AS row_count, SUM(net_sales) AS total_sales
+FROM concurrency_lab.retail_daily_sales_demo;
+BEGIN;
+SET LOCAL lock_timeout = '2s';
+SELECT pg_advisory_xact_lock(4500, 35);
+INSERT INTO concurrency_lab.retail_daily_sales_demo (sales_date, store_id, net_sales)
+VALUES ('2026-10-31', 1, 90.00)
+ON CONFLICT (sales_date, store_id)
+DO UPDATE SET net_sales = EXCLUDED.net_sales;
+COMMIT;
+
+Final verification in either session:
+SELECT sales_date, store_id, net_sales
+FROM concurrency_lab.retail_daily_sales_demo
+ORDER BY sales_date, store_id;
+SELECT COUNT(*) AS row_count, SUM(net_sales) AS total_sales
+FROM concurrency_lab.retail_daily_sales_demo;
+
+Expected from these seeded commands: October 31 = 90.00; November 3 = 125.00; row_count = 2; total_sales = 215.00.
+
+Verified course plan date: 2026-11-04

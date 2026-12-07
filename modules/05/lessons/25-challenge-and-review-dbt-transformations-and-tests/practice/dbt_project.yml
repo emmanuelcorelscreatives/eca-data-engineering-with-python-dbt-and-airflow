@@ -1,0 +1,9 @@
+name: retail_challenge
+version: '1.0.0'
+config-version: 2
+profile: retail_challenge
+model-paths: ['models']
+seed-paths: ['seeds']
+models:
+  retail_challenge:
+    +materialized: table

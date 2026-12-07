@@ -1,0 +1,24 @@
+Data Engineering with Python, dbt and Airflow — Lesson 15: Business grain
+Resource: Retail grain worksheet
+Purpose: Apply the one-row rules and join checks to the learner's own retail tables.
+
+Fact table: __________
+One row records: __________
+Columns that distinguish one fact row in the sample: __________
+Baseline fact-row count: __________
+Baseline distinct fact-line count: __________
+Baseline financial total: __________
+
+Dimension table: __________
+One row describes: __________
+Value used to match a fact row: __________
+Does that value occur more than once in the dimension? __________
+Do any fact rows lack a match? __________
+
+After the join:
+Joined row count: __________
+Distinct fact-line count: __________
+Financial total: __________
+If a number changed, inspect the matching reference rows before using the joined result.
+
+Verified course plan date: 2026-11-04

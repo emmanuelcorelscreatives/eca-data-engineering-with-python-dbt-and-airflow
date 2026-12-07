@@ -1,0 +1,8 @@
+Data Engineering with Python, dbt and Airflow — Lesson 9: Landing zones
+Resource: incoming/page1.json
+Purpose: Synthetic saved response body representing one already-extracted API page.
+
+{"page":1,"products":[{"product_id":"P10","name":"Notebook"},{"product_id":"P11","name":"Pen"}]}
+
+
+Verified course plan date: 2026-11-04

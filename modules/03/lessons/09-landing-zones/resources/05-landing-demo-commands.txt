@@ -1,0 +1,23 @@
+Data Engineering with Python, dbt and Airflow — Lesson 9: Landing zones
+Resource: landing-demo-commands
+Purpose: Run and inspect the three receipts from the retail project directory.
+
+Save land.py in the retail project directory and the three sample payloads in incoming/. On macOS or Linux, use python3; on Windows, use python if that is your installed Python command. The script needs Python 3.8 or later and a local filesystem supporting hard links.
+
+python3 land.py --input incoming/orders.csv --source retail_files --origin retail-drop/orders.csv --batch-id file-batch-001 --arrival-id receipt-001 --name orders.csv
+python3 -m json.tool landing/retail_files/file-batch-001/receipt-001/manifest.json
+python3 -c 'import hashlib; from pathlib import Path; a=Path("incoming/orders.csv").read_bytes(); b=Path("landing/retail_files/file-batch-001/receipt-001/orders.csv").read_bytes(); print(a == b, hashlib.sha256(b).hexdigest())'
+
+Repeat the first command to see the existing-arrival refusal. Then preserve the second delivery:
+
+python3 land.py --input incoming/orders_updated.csv --source retail_files --origin retail-drop/orders.csv --batch-id file-batch-002 --arrival-id receipt-002 --name orders.csv
+python3 -c 'from pathlib import Path; a=Path("landing/retail_files/file-batch-001/receipt-001/orders.csv").read_bytes(); b=Path("landing/retail_files/file-batch-002/receipt-002/orders.csv").read_bytes(); print(a != b, len(a), len(b))'
+
+Preserve and inspect the saved API page:
+
+python3 land.py --input incoming/page1.json --source catalog_api --origin 'controlled-api/products?page=1' --batch-id api-batch-001 --arrival-id receipt-001 --name page1.json
+python3 -m json.tool landing/catalog_api/api-batch-001/receipt-001/manifest.json
+
+In PowerShell, use double quotes instead of the outer single quotes around an origin containing a question mark. The short python3 -c examples use POSIX shell quoting; for Windows, inspect the files and manifests in an editor or adapt those quotes for PowerShell.
+
+Verified course plan date: 2026-11-04

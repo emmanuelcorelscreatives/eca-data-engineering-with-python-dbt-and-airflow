@@ -1,0 +1,12 @@
+Data Engineering with Python, dbt and Airflow — Lesson 28: Connections and secrets
+Resource: Private access review
+Purpose: A short review to complete before sharing the task file.
+
+☐ The Airflow task refers to retail_warehouse by connection ID, not by a credential-bearing URL.
+☐ The PostgreSQL provider is available where the task runs.
+☐ TARGET_SCHEMA and TARGET_TABLE name an existing object the task actually needs.
+☐ A manual run checks connection, schema USAGE, and table SELECT without logging secret values.
+☐ No password, API token, exported connection, or screenshot of a secret field is in the changed files.
+☐ The connection is supplied through the intended runtime source; no duplicate definition silently takes precedence.
+
+Verified course plan date: 2026-11-04

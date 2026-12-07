@@ -1,0 +1,5 @@
+order_id,customer_id,order_status,order_total
+1001,201,completed,39.90
+1002,202,completed,14.50
+1002,203,returned,14.50
+1003,204,shipped,22.00

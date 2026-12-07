@@ -1,0 +1,15 @@
+version: 2
+sources:
+  - name: capstone
+    schema: capstone
+    tables:
+      - name: accepted_events
+models:
+  - name: current_orders
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+  - name: candidate_daily
+    columns:
+      - name: order_date
+        data_tests: [unique, not_null]

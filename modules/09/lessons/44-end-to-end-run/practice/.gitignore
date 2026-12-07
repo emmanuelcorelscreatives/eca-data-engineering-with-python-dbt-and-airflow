@@ -1,0 +1,9 @@
+/evidence/
+/airflow-home/
+/.venv-airflow/
+/.venv-dbt/
+/dbt/target/
+/dbt/logs/
+/dbt/profiles/.user.yml
+__pycache__/
+*.pyc

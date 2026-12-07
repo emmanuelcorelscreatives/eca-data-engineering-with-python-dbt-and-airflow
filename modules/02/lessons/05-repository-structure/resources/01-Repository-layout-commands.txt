@@ -1,0 +1,56 @@
+Data Engineering with Python, dbt and Airflow — Lesson 5: Repository structure
+Resource: Repository layout commands
+Purpose: Recreate the demonstrated directory layout and check which files Git would ignore.
+
+Run in a Bash shell. If you already have the intended repository directory, change into it instead of creating a second project.
+
+mkdir -p "$HOME/retail-platform"
+cd "$HOME/retail-platform"
+mkdir -p ingestion models orchestration tests
+mkdir -p config examples records
+
+printf '%s\n' 'Python source readers and loaders belong here.' > ingestion/README.md
+printf '%s\n' 'Transformation models belong here.' > models/README.md
+printf '%s\n' 'Workflow definitions belong here.' > orchestration/README.md
+printf '%s\n' 'Code checks and representative test fixtures belong here.' > tests/README.md
+printf '%s\n' 'Keep shared settings and templates non-secret.' > config/README.md
+printf '%s\n' 'Keep only safe-to-share sample inputs here; do not add customer exports.' > examples/README.md
+printf '%s\n' 'Describe verification evidence here; keep generated run output local by default.' > records/README.md
+
+cat > README.md <<'EOF'
+Retail data platform
+
+ingestion/ - Python source readers and loaders
+models/ - transformation models
+orchestration/ - workflow definitions
+tests/ - code checks and representative test fixtures
+config/ - shared, non-secret settings and templates
+examples/ - safe-to-share sample inputs
+records/ - guidance for verification evidence
+
+.env.example lists local setting names without credentials.
+.gitignore excludes local secrets and generated files.
+EOF
+
+printf '%s\n' 'WAREHOUSE_HOST=' 'WAREHOUSE_PORT=' 'WAREHOUSE_USER=' 'WAREHOUSE_PASSWORD=' > .env.example
+
+cat > .gitignore <<'EOF'
+/.env
+/.env.*
+!/.env.example
+/config/*.local.*
+/examples/private/
+/records/*
+!/records/README.md
+/.venv/
+__pycache__/
+EOF
+
+git init
+git check-ignore -v .env config/dev.local.yml records/run-001.json examples/private/orders.csv
+git status --short --untracked-files=all
+find . -maxdepth 2 -type f ! -path './.git/*' | sort
+
+Keep actual credentials out of shared files. Review any sample input before adding it to the repository.
+
+Verified course plan date: 2026-11-04

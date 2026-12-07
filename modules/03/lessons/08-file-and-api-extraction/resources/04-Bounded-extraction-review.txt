@@ -1,0 +1,26 @@
+Data Engineering with Python, dbt and Airflow — Lesson 8: File and API extraction
+Resource: Bounded extraction review
+Purpose: A compact review aid for confirming that file and API extraction limits are explicit and visible.
+
+FILE SOURCE
+[ ] The source path is explicit.
+[ ] The text encoding is passed explicitly when the file is opened.
+[ ] The CSV file is opened with newline="".
+[ ] The batch limit is applied to the iterator before the result becomes a list.
+[ ] The header is not counted as a data record.
+[ ] The extraction log reports the encoding, maximum rows, and received rows.
+
+API SOURCE
+[ ] The endpoint is explicit.
+[ ] Page size and maximum pages are separate controls.
+[ ] The maximum possible row count is page size multiplied by maximum pages.
+[ ] Query parameters are passed through the HTTP client rather than manually joined.
+[ ] Pagination uses an explicit offset and stable ordering field.
+[ ] The request has a finite timeout.
+[ ] Response status is checked before the body is interpreted.
+[ ] The loop stops on an empty page, a short page, or the reported end of the source.
+[ ] The loop cannot exceed the configured maximum page count.
+[ ] The extraction log reports each request, its pagination counters, and the final batch ceiling.
+
+
+Verified course plan date: 2026-11-04

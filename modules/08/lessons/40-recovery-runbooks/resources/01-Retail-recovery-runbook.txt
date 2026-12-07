@@ -1,0 +1,42 @@
+Data Engineering with Python, dbt and Airflow — Lesson 40: Recovery runbooks
+Resource: Retail recovery runbook
+Purpose: Reusable decision and verification procedure to save as docs/recovery_runbook.md and fill in with the platform’s actual task names, evidence locations, and escalation owner.
+
+# Retail recovery runbook
+
+Scope: Recover one identified run without repeating successful work unnecessarily or replacing a previously valid published result. Do not clear tasks until the restart gate below is satisfied.
+
+## 1. Identify the exact run
+- Workflow name: [actual name]
+- Run ID: [copy from Airflow; do not infer from alert time]
+- Data interval start, inclusive: [timestamp and time zone]
+- Data interval end, exclusive: [timestamp and time zone]
+- Failure observed at: [timestamp and time zone]
+- First failed task: [task ID]
+- Incident owner and incident record: [name or team; record location]
+- In Airflow, open the workflow's Runs tab, select the run, and confirm its Details and task states. Stop if the alert cannot be matched to one run and interval.
+
+## 2. Preserve evidence before changing state
+- From the selected run, record task states in Task Instances or Graph. Distinguish the first failure from tasks blocked by it.
+- For the first failed task, record the Logs location, error, attempt number, Details, and workflow version for that run.
+- Record the ingestion or load record, source fingerprint, reject count, staged and reporting row counts, financial totals, and publication marker for this interval. Put observed values and their locations in the incident record.
+- Record which previous valid interval or existing publication must remain unchanged.
+- Check whether another run is writing the same target.
+
+## 3. Select a restart boundary
+For each proposed task instance, answer: Are its inputs still the intended inputs? Could its earlier attempt have committed a write or external effect? Is repeating it proven safe for the same run and source? Which downstream successes, if any, would become stale? Which prior valid outputs could it replace? Name the exact run ID and task instances to repeat, and give a reason for each. Leave previously successful tasks untouched unless evidence requires revisiting them.
+
+Example decision, not an observed incident: For an interval starting 2026-10-12 00:00:00+00:00 and ending 2026-10-13 00:00:00+00:00, suppose ingest_orders, stage_orders, and build_reporting succeeded; check_reporting timed out; publish_reporting did not run. If the check is confirmed read-only, the connection is healthy, and counts and totals satisfy the interval's expected rules, select only check_reporting in that exact Airflow run and review the Clear selection before confirming. Do not include past or future runs, upstream tasks, or the whole workflow. Then inspect publish_reporting's state and dependency. A Clear action schedules another attempt; it does not reverse external writes.
+
+Alternate decision: If stage_orders failed, inspect its run ID, source fingerprint, load record, warehouse state, and established retry behavior. Consider restarting it only if the load's effects are known and repetition cannot duplicate accepted rows. Review downstream work that may have used incomplete staging. Unknown partial commit means stop, not clear.
+
+## 4. Stop and escalate
+Do not rerun when the interval is uncertain; the original source or fingerprint has changed; a partial write cannot be distinguished from accepted data; a business check indicates bad data; a source change is incompatible; another run is writing the same target; or publication might overwrite a valid output before replacement can be verified. Keep publication blocked. Contact [platform owner or on-call team] and send [incident record location], run ID, interval, relevant logs, load evidence, observed data state, and proposed boundary. Obtain an explicit recovery decision before changing task state.
+
+## 5. Verify and close
+- Observe the new attempt and required downstream task states in the exact selected run.
+- For the affected interval, record before-and-after accepted count, rejected count, financial totals, and publication marker; compare with the expected quality rules.
+- Confirm the prior valid interval's published marker and totals are unchanged. If replacing an earlier valid publication for the affected interval, confirm that replacement was intended and consumers see only the approved result.
+- Record actual tasks repeated, attempt numbers, observations, any remaining discrepancy, and approval to close. A successful workflow state alone does not complete data verification.
+
+Verified course plan date: 2026-11-04

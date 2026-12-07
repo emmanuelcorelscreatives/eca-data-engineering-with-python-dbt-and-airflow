@@ -1,0 +1,57 @@
+Data Engineering with Python, dbt and Airflow — Lesson 28: Connections and secrets
+Resource: Retail warehouse access check
+Purpose: A manually triggered Airflow task that checks access to an existing warehouse table without placing credentials in source code.
+
+Save as dags/retail_access_check.py. Before triggering it, replace TARGET_SCHEMA and TARGET_TABLE with the schema and fully qualified name of an existing table this account must read. Configure the retail_warehouse connection separately in Airflow.
+
+from airflow.sdk import dag, task
+from airflow.providers.postgres.hooks.postgres import PostgresHook
+
+TARGET_SCHEMA = "your_schema"
+TARGET_TABLE = "your_schema.your_existing_table"
+
+
+@dag(dag_id="retail_access_check", schedule=None, catchup=False)
+def retail_access_check():
+    @task
+    def check_warehouse():
+        hook = PostgresHook(postgres_conn_id="retail_warehouse")
+
+        database = hook.get_first(
+            "SELECT current_database(), "
+            "has_database_privilege(current_user, current_database(), 'CONNECT')"
+        )
+        if database is None or database[1] is not True:
+            raise RuntimeError("Warehouse database access check failed")
+
+        schema = hook.get_first(
+            "SELECT has_schema_privilege(current_user, %s, 'USAGE')",
+            parameters=(TARGET_SCHEMA,),
+        )
+        if schema is None or schema[0] is not True:
+            raise RuntimeError("Warehouse schema USAGE privilege missing")
+
+        table = hook.get_first(
+            "SELECT to_regclass(%s)",
+            parameters=(TARGET_TABLE,),
+        )
+        if table is None or table[0] is None:
+            raise RuntimeError("Target table not found; check its schema-qualified name")
+
+        privilege = hook.get_first(
+            "SELECT has_table_privilege(current_user, to_regclass(%s), 'SELECT')",
+            parameters=(TARGET_TABLE,),
+        )
+        if privilege is None or privilege[0] is not True:
+            raise RuntimeError("Target table SELECT privilege missing")
+
+        print("Warehouse access check passed")
+
+    check_warehouse()
+
+
+retail_access_check()
+
+The task makes read-only privilege inquiries; it does not read retail rows or modify warehouse tables.
+
+Verified course plan date: 2026-11-04

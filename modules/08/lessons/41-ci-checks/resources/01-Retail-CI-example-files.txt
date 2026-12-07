@@ -1,0 +1,207 @@
+Data Engineering with Python, dbt and Airflow — Lesson 41: CI checks
+Resource: Retail CI example files
+Purpose: Complete, isolated example files for the Python fixtures, dbt model, data tests, and GitHub Actions check.
+
+Create these files from the repository root. Run the commands below in an isolated Python environment. For local dbt compile and build, start the training PostgreSQL instance and set DBT_ENV_SECRET_PASSWORD to that instance’s password in your environment; set DBT_HOST, DBT_PORT, DBT_USER, and DBT_DB if their defaults below do not match. The GitHub Actions job supplies its own temporary database.
+
+FILE: ci_lab/requirements-ci.txt
+pytest>=8,<10
+ruff>=0.9,<1
+dbt-postgres>=1.10,<1.11
+
+FILE: ci_lab/ingestion/check_orders.py
+import csv
+from pathlib import Path
+
+
+def validate_orders(path: Path) -> list[dict[str, str]]:
+    with path.open('r', encoding='utf-8', newline='') as handle:
+        reader = csv.DictReader(handle)
+        if reader.fieldnames != ['order_id', 'customer_id', 'amount_cents']:
+            raise ValueError('unexpected orders header')
+        rows = list(reader)
+
+    if not rows:
+        raise ValueError('empty orders file')
+
+    seen = set()
+    for row in rows:
+        order_id = row['order_id']
+        if not order_id or not row['customer_id']:
+            raise ValueError('missing order or customer identifier')
+        if order_id in seen:
+            raise ValueError(f'duplicate order_id: {order_id}')
+        seen.add(order_id)
+        try:
+            amount = int(row['amount_cents'])
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f'bad amount_cents for {order_id}') from exc
+        if amount <= 0:
+            raise ValueError(f'bad amount_cents for {order_id}')
+    return rows
+
+FILE: ci_lab/fixtures/orders_valid.csv
+order_id,customer_id,amount_cents
+O-101,C-1,1250
+O-102,C-1,750
+O-103,C-2,500
+
+FILE: ci_lab/fixtures/orders_duplicate.csv
+order_id,customer_id,amount_cents
+O-101,C-1,1250
+O-101,C-1,750
+O-103,C-2,500
+
+FILE: ci_lab/tests/test_orders.py
+from pathlib import Path
+
+import pytest
+
+from ci_lab.ingestion.check_orders import validate_orders
+
+FIXTURES = Path(__file__).resolve().parents[1] / 'fixtures'
+
+
+def test_valid_orders() -> None:
+    rows = validate_orders(FIXTURES / 'orders_valid.csv')
+    assert len(rows) == 3
+    assert sum(int(row['amount_cents']) for row in rows) == 2500
+
+
+def test_duplicate_orders_are_rejected() -> None:
+    with pytest.raises(ValueError, match='duplicate order_id: O-101'):
+        validate_orders(FIXTURES / 'orders_duplicate.csv')
+
+FILE: ci_lab/tests/demo_bad_fixture.py
+from pathlib import Path
+
+from ci_lab.ingestion.check_orders import validate_orders
+
+FIXTURES = Path(__file__).resolve().parents[1] / 'fixtures'
+
+
+def test_broken_fixture_is_valid() -> None:
+    validate_orders(FIXTURES / 'orders_duplicate.csv')
+
+FILE: ci_lab/dbt/dbt_project.yml
+name: retail_ci
+version: '1.0.0'
+config-version: 2
+profile: retail_ci
+model-paths: ['models']
+seed-paths: ['seeds']
+test-paths: ['tests']
+
+FILE: ci_lab/dbt/profiles.yml
+retail_ci:
+  target: ci
+  outputs:
+    ci:
+      type: postgres
+      host: "{{ env_var('DBT_HOST', '127.0.0.1') }}"
+      port: "{{ env_var('DBT_PORT', '5432') | int }}"
+      user: "{{ env_var('DBT_USER', 'postgres') }}"
+      password: "{{ env_var('DBT_ENV_SECRET_PASSWORD') }}"
+      dbname: "{{ env_var('DBT_DB', 'postgres') }}"
+      schema: ci_preflight
+      threads: 1
+
+FILE: ci_lab/dbt/seeds/ci_orders.csv
+order_id,customer_id,amount_cents
+O-101,C-1,1250
+O-102,C-1,750
+O-103,C-2,500
+
+FILE: ci_lab/dbt/models/ci_order_totals.sql
+select
+    customer_id,
+    count(*) as order_count,
+    sum(amount_cents) as total_cents
+from {{ ref('ci_orders') }}
+group by customer_id
+
+FILE: ci_lab/dbt/models/ci_order_totals.yml
+version: 2
+models:
+  - name: ci_order_totals
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+      - name: total_cents
+        data_tests:
+          - not_null
+
+FILE: ci_lab/dbt/tests/ci_expected_totals.sql
+with expected(customer_id, order_count, total_cents) as (
+    values ('C-1', 2, 2000), ('C-2', 1, 500)
+)
+select coalesce(expected.customer_id, actual.customer_id) as customer_id
+from expected
+full outer join {{ ref('ci_order_totals') }} as actual
+    on expected.customer_id = actual.customer_id
+where expected.customer_id is null
+    or actual.customer_id is null
+    or actual.order_count <> expected.order_count
+    or actual.total_cents <> expected.total_cents
+
+FILE: .github/workflows/ci.yml
+name: Retail pre-integration checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DBT_HOST: 127.0.0.1
+      DBT_PORT: '5432'
+      DBT_USER: postgres
+      DBT_DB: postgres
+      DBT_ENV_SECRET_PASSWORD: ci_password
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install check dependencies
+        run: python -m pip install -r ci_lab/requirements-ci.txt
+      - name: Check Python code
+        run: ruff check ci_lab/ingestion ci_lab/tests
+      - name: Test retail fixtures
+        run: python -m pytest -q ci_lab/tests/test_orders.py
+      - name: Validate dbt project
+        run: dbt --project-dir ci_lab/dbt --profiles-dir ci_lab/dbt parse
+      - name: Compile retail model
+        run: dbt --project-dir ci_lab/dbt --profiles-dir ci_lab/dbt compile --select ci_order_totals
+      - name: Build and test retail example
+        run: dbt --project-dir ci_lab/dbt --profiles-dir ci_lab/dbt build --select +ci_order_totals
+
+LOCAL COMMANDS, FROM THE REPOSITORY ROOT:
+python -m pip install -r ci_lab/requirements-ci.txt
+ruff check ci_lab/ingestion ci_lab/tests
+python -m pytest -q ci_lab/tests/test_orders.py
+python -m pytest -q ci_lab/tests/demo_bad_fixture.py
+python -m pytest -q ci_lab/tests/test_orders.py
+dbt --project-dir ci_lab/dbt --profiles-dir ci_lab/dbt parse
+dbt --project-dir ci_lab/dbt --profiles-dir ci_lab/dbt compile --select ci_order_totals
+dbt --project-dir ci_lab/dbt --profiles-dir ci_lab/dbt build --select +ci_order_totals
+
+The demo_bad_fixture.py invocation is intentionally failing and is not part of the workflow. The local dbt commands require the isolated PostgreSQL instance and its password environment variable. The workflow's ci_password is only a credential for its temporary PostgreSQL service; never reuse it as a production credential.
+
+Verified course plan date: 2026-11-04

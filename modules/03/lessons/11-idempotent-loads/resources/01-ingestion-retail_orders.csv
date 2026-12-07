@@ -1,0 +1,12 @@
+Data Engineering with Python, dbt and Airflow — Lesson 11: Idempotent loads
+Resource: ingestion/retail_orders.csv
+Purpose: A small retail drop containing three accepted records and one record retained as a reject.
+
+order_id,store_id,total_cents
+O-1001,S-01,2599
+O-1002,S-01,1450
+,S-02,700
+O-1003,S-02,3100
+
+
+Verified course plan date: 2026-11-04

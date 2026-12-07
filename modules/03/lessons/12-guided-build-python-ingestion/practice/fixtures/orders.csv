@@ -1,0 +1,4 @@
+order_id,sku,quantity,unit_price
+O-101,SKU-1,2,12.50
+O-102,SKU-2,1,8.00
+O-103,SKU-3,0,5.00

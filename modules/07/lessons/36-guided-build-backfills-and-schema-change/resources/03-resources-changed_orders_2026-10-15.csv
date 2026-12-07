@@ -1,0 +1,10 @@
+Data Engineering with Python, dbt and Airflow — Lesson 36: Guided build: Backfills and schema change
+Resource: resources/changed_orders_2026-10-15.csv
+Purpose: Immutable changed-schema snapshot containing one explicitly permitted optional source field.
+
+order_id,sold_on,amount,coupon_code
+O-201,2026-10-15,12.50,
+O-202,2026-10-15,7.50,STORE7
+
+
+Verified course plan date: 2026-11-04

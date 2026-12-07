@@ -1,0 +1,13 @@
+Data Engineering with Python, dbt and Airflow — Lesson 8: File and API extraction
+Resource: Extraction commands
+Purpose: Commands for installing the HTTP client dependency and running the extraction from the repository root.
+
+python -m pip install "requests>=2.32,<3"
+python ingestion/extract_sources.py
+
+Windows launcher alternatives:
+py -m pip install "requests>=2.32,<3"
+py ingestion/extract_sources.py
+
+
+Verified course plan date: 2026-11-04

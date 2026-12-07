@@ -1,0 +1,7 @@
+Data Engineering with Python, dbt and Airflow — Lesson 6: Guided build: Platform contract and setup
+Resource: Implementation references
+Purpose: Technical references for the supplied local setup.
+
+Docker Compose documents .env interpolation and required-value syntax. ([docs.docker.com](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation?utm_source=openai)) Compose documents the healthcheck service property and up --wait behavior. ([docs.docker.com](https://docs.docker.com/reference/compose-file/services/?utm_source=openai)) The official PostgreSQL image documents its initialization variables and the data-volume location for version 17. ([hub.docker.com](https://hub.docker.com/_/postgres?utm_source=openai)) Airflow documents standalone startup and its versioned Docker image. ([airflow.apache.org](https://airflow.apache.org/docs/apache-airflow/stable/start.html?utm_source=openai)) Python documents opening CSV files with newline="" and an explicit encoding. ([docs.python.org](https://docs.python.org/3.11/library/csv.html?highlight=list&utm_source=openai))
+
+Verified course plan date: 2026-11-04

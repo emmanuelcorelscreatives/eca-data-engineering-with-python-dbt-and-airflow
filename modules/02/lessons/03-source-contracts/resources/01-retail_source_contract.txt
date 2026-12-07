@@ -1,0 +1,81 @@
+Data Engineering with Python, dbt and Airflow — Lesson 3: Source contracts
+Resource: retail_source_contract.txt
+Purpose: Complete editable example of the two-input retail source contract demonstrated in the lesson.
+
+Retail source contract — training example
+
+Scope
+Business date: YYYY-MM-DD in UTC; daily, including weekends.
+Example business date: 2026-10-15.
+Order producer: Retail Operations.
+Product producer: Catalog service.
+All delivery windows and timestamps below use UTC.
+
+Order file identity and delivery
+Receiving location: incoming/orders/
+Filename pattern: orders_YYYY-MM-DD.csv
+Example filename: orders_2026-10-15.csv
+Frequency: one file for each business date.
+Expected arrival: 00:30–02:00 UTC on the next calendar day.
+Example arrival window: 2026-10-16 00:30–02:00 UTC.
+The filename date identifies the business date, not the arrival date.
+
+Order file format
+CSV text encoded as UTF-8; uncompressed.
+Comma delimiter; header required in the exact column order below.
+One order line per data row. A header-only file is allowed.
+Enclose fields containing commas in double quotes; represent a double quote inside an enclosed field with two double quotes.
+Every ordered_at_utc value must fall on the filename's UTC business date.
+
+Columns, in order
+order_id: required, nonempty text.
+line_number: required positive integer. Together with order_id, identifies an order line within this drop.
+ordered_at_utc: required UTC timestamp in the form YYYY-MM-DDTHH:MM:SSZ.
+product_id: required, nonempty text.
+quantity: required positive integer.
+unit_price_usd: required nonnegative decimal amount with exactly two digits after the decimal point.
+customer_id: optional text; an empty field means no identifier supplied.
+Example header:
+order_id,line_number,ordered_at_utc,product_id,quantity,unit_price_usd,customer_id
+Example row:
+O-1042,1,2026-10-15T14:30:00Z,P-009,2,19.95,
+
+Controlled product API identity and availability
+Producer: Catalog service.
+Request: GET /v1/products
+Request values: business_date=YYYY-MM-DD; page_size=100.
+Example: GET /v1/products?business_date=2026-10-15&page_size=100
+Snapshot availability: 01:00–03:00 UTC on the next calendar day.
+Example availability window: 2026-10-16 01:00–03:00 UTC.
+The dated snapshot remains available for 7 calendar days.
+The endpoint and requested business_date together identify the intended snapshot.
+
+API response
+A successful request returns status 200 and a JSON object with items (an array) and next_page_token (a string or null).
+Every item contains:
+product_id: required, nonempty string.
+product_name: required, nonempty string.
+category: required, nonempty string.
+active: required boolean, true or false.
+updated_at_utc: required UTC timestamp in the form YYYY-MM-DDTHH:MM:SSZ.
+If next_page_token is a string, request the following page using page_token set to that string, keeping business_date and page_size unchanged. A null next_page_token means there is no following page.
+Illustrative response:
+{
+  "items": [
+    {
+      "product_id": "P-009",
+      "product_name": "Canvas Tote",
+      "category": "Bags",
+      "active": true,
+      "updated_at_utc": "2026-10-15T18:00:00Z"
+    }
+  ],
+  "next_page_token": null
+}
+
+Arrival comparison for business date 2026-10-15
+Order file: orders_2026-10-15.csv at incoming/orders/; expected by 2026-10-16 02:00 UTC.
+Product snapshot: GET /v1/products with business_date=2026-10-15; expected by 2026-10-16 03:00 UTC.
+Check identity, delivery time, and expected shape as separate questions.
+
+Verified course plan date: 2026-11-04

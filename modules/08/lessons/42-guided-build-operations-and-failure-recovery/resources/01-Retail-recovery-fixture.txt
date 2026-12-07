@@ -1,0 +1,12 @@
+Data Engineering with Python, dbt and Airflow — Lesson 42: Guided build: Operations and failure recovery
+Resource: Retail recovery fixture
+Purpose: An unchanged, three-order source drop for the controlled failure and replay.
+
+Save exactly as dags/retail_recovery.csv:
+order_id,total
+1001,12.50
+1002,7.25
+1003,20.00
+
+
+Verified course plan date: 2026-11-04

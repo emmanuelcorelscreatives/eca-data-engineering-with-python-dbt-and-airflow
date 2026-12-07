@@ -1,0 +1,14 @@
+Data Engineering with Python, dbt and Airflow — Lesson 34: Schema evolution
+Resource: Run sequence and decision check
+Purpose: Repeat the demonstrated classifications and inspect each decision record.
+
+From the project root, with contract version 1.0:
+1. python3 ingestion/schema_gate.py drops/baseline.csv — inspect the CONTINUE decision and empty difference and error lists.
+2. python3 ingestion/schema_gate.py drops/added.csv — inspect STOP, new_fields containing checkout_note, unapproved_additions containing checkout_note, and missing_optional containing promo_code.
+Edit the contract to version 1.1 and approve checkout_note:
+3. python3 ingestion/schema_gate.py drops/added.csv — inspect CONTINUE, approved_additions containing checkout_note, and missing_optional still containing promo_code.
+4. python3 ingestion/schema_gate.py drops/removed.csv — inspect STOP and missing_required containing net_amount.
+5. python3 ingestion/schema_gate.py drops/type_changed.csv — inspect STOP and the row error for net_amount and pending.
+A STOP command returns a nonzero process status; continue to the next command deliberately. With the Windows Python launcher, replace python3 with py -3. Retain the candidate file, contract version, and printed record together when investigating a stop.
+
+Verified course plan date: 2026-11-04

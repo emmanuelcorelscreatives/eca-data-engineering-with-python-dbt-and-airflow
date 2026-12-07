@@ -1,0 +1,9 @@
+Data Engineering with Python, dbt and Airflow — Lesson 30: Guided build: Airflow orchestration
+Resource: Airflow inspection commands
+Purpose: Check the loaded DAG and inspect its scheduled runs from a terminal in the Airflow environment.
+
+airflow dags list-import-errors
+airflow tasks list retail_daily
+airflow dags list-runs retail_daily
+
+Verified course plan date: 2026-11-04

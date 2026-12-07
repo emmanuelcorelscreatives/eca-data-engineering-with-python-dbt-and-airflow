@@ -1,0 +1,15 @@
+Data Engineering with Python, dbt and Airflow — Lesson 32: Backfill strategy
+Resource: One-day Airflow backfill commands
+Purpose: Example Airflow 3.3.2 command syntax for a completed daily run: the date range is inclusive, completed-run reprocessing is explicit, a dry run previews considered dates rather than guaranteeing run creation, and the backfill has an active-run limit. ([airflow.apache.org](https://airflow.apache.org/docs/apache-airflow/stable/cli-ref.html?utm_source=openai))
+
+Example only: replace retail_daily with your scheduled DAG identifier. Confirm its timezone, timetable, existing run state, interval-aware inputs, and publication gate before requesting a backfill.
+
+Preview:
+airflow backfill create --dag-id retail_daily --from-date 2026-10-12 --to-date 2026-10-12 --reprocess-behavior completed --max-active-runs 1 --dry-run
+
+After reviewing the plan and actual preview, request the bounded backfill:
+airflow backfill create --dag-id retail_daily --from-date 2026-10-12 --to-date 2026-10-12 --reprocess-behavior completed --max-active-runs 1
+
+For a daily UTC schedule, the selected October 12 logical date represents the interval from 2026-10-12 00:00 UTC, inclusive, to 2026-10-13 00:00 UTC, exclusive. Record actual results from your own Airflow run; do not infer them from this example.
+
+Verified course plan date: 2026-11-04

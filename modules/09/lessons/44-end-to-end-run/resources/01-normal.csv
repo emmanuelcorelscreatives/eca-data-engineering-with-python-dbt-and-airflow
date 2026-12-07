@@ -1,0 +1,10 @@
+Data Engineering with Python, dbt and Airflow — Lesson 44: End-to-end run
+Resource: normal.csv
+Purpose: Normal retail source drop for the isolated end-to-end exercise.
+
+order_id,order_date,quantity,unit_price,updated_at
+R100,2026-10-01,2,10.00,2026-10-02T09:00:00Z
+R101,2026-10-01,1,15.00,2026-10-02T09:00:00Z
+
+
+Verified course plan date: 2026-11-04

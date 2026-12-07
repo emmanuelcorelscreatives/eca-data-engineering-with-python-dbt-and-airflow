@@ -1,0 +1,23 @@
+Data Engineering with Python, dbt and Airflow — Lesson 4: Local platform
+Resource: Local platform check record
+Purpose: Record observed versions, access, and connection results without assuming success.
+
+Working directory: __________
+Docker engine reachable with docker info: __________
+Docker Compose version observed: __________
+PostgreSQL image specified: postgres:16.4
+Airflow image specified: apache/airflow:3.3.2-python3.11
+Python image specified: python:3.11.11-slim
+Python version printed by tool container: __________
+dbt version printed by tool container: __________
+Warehouse state observed in docker compose ps: __________
+Airflow state observed in docker compose ps: __________
+pg_isready result: __________
+Inside-container database and user query result: __________
+Tool-container database and user query result: __________
+Airflow login at http://localhost:8080 succeeded: __________
+Local ports shown in docker compose ps: __________
+Do not record passwords on this sheet.
+
+
+Verified course plan date: 2026-11-04

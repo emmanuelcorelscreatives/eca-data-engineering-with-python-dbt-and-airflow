@@ -1,0 +1,35 @@
+Data Engineering with Python, dbt and Airflow — Lesson 24: Guided build: dbt transformations and tests
+Resource: Retail build expected-versus-observed worksheet
+Purpose: Retain the representative input, hand-calculated expectations, and actual build and reporting evidence without assuming a run succeeded.
+
+Fixture identity: fixtures/lesson24.sql
+Source schema: retail_lesson24_raw
+Reporting schema: retail_lesson24
+Expected source inputs: 3 order lines; 2 products.
+Expected reporting rows, ordered by date and category:
+2026-10-01 | drinks | order_line_count 1 | gross_sales 20.00
+2026-10-01 | pantry | order_line_count 1 | gross_sales 15.00
+2026-10-02 | drinks | order_line_count 1 | gross_sales 12.00
+Expected total across raw, intermediate, and reporting: 3 order lines; gross sales 47.00.
+Expected test result for this unmodified fixture: no failing rows. Record the actual dbt build status rather than treating this expectation as an observed result.
+
+Run date and time: ____________________
+PostgreSQL database and non-secret connection identifier: ____________________
+dbt --version observed: ____________________
+dbt debug connection status observed: ____________________
+Fixture load or commit status observed: ____________________
+dbt build final status observed: ____________________
+Failed or skipped node names, if any: ____________________
+Observed reporting rows, copied from checks/lesson24_report.sql:
+1. ____________________
+2. ____________________
+3. ____________________
+Additional or missing rows: ____________________
+Observed raw line count and amount: ____________________
+Observed intermediate line count and amount: ____________________
+Observed reporting line count and amount: ____________________
+Do all three totals agree with one another and with the fixture expectation? ____________________
+If not, record the first differing layer and investigate its model or test before using reporting output: ____________________
+Documentation generation status and descriptions checked: ____________________
+
+Verified course plan date: 2026-11-04

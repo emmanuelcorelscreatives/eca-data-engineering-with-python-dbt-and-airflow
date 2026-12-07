@@ -1,0 +1,36 @@
+Data Engineering with Python, dbt and Airflow — Lesson 37: Challenge and review: Backfills and schema change
+Resource: Challenge evidence worksheet
+Purpose: A compact record for the independent two-drop exercise, planned for approximately 85 minutes of practice outside the video.
+
+Historical correction
+Original source drop and saved location:
+Correction drop and saved location:
+Historical business date:
+Order identifier:
+Approved prior amount:
+Approved corrected amount:
+Expected change in daily total:
+Expected row count and daily total, prepared before the run:
+Previous valid snapshot path and capture point:
+Corrected snapshot path and capture point:
+Changed order, unchanged orders, counts, and totals compared:
+Correction run identifier and outcome:
+
+Incompatible change
+Original changed-drop path:
+Saved original drop fingerprint:
+Run identifier:
+Field, contracted type, and observed type:
+Failed validation task and actual log location:
+Evidence that reporting publication did not succeed for this input:
+Valid snapshot immediately before this drop:
+Published snapshot captured after the failed drop:
+Comparison result:
+
+Review decision
+Mismatch or unsafe continuation found:
+Pipeline cause and correction, if required:
+Retest run identifiers and newly captured evidence:
+Final rationale connecting each input, run, and published result:
+
+Verified course plan date: 2026-11-04

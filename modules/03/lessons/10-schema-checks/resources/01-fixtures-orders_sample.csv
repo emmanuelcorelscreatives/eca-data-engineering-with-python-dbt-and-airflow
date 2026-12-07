@@ -1,0 +1,15 @@
+Data Engineering with Python, dbt and Airflow — Lesson 10: Schema checks
+Resource: fixtures/orders_sample.csv
+Purpose: Seven-record practice input for the demonstrated schema check.
+
+order_id,product_id,quantity,unit_price
+R-101,P-10,2,12.50
+R-102,,1,9.00
+R-103,P-12,two,5.00
+R-104,P-13,3,free
+R-105,P-14,1,7.25
+R-106,P-15,1
+R-107,P-16,1,"4.00
+
+
+Verified course plan date: 2026-11-04

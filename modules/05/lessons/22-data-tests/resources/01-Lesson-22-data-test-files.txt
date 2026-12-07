@@ -1,0 +1,79 @@
+Data Engineering with Python, dbt and Airflow — Lesson 22: Data tests
+Resource: Lesson 22 data-test files
+Purpose: Provides the complete dbt generic and singular test definitions used in the demonstration, plus the controlled clean and failing seed records.
+
+FILE: models/marts/_marts.yml
+
+version: 2
+
+models:
+  - name: dim_products
+    columns:
+      - name: product_id
+        data_tests:
+          - unique:
+              name: unique_dim_products_product_id
+          - not_null:
+              name: not_null_dim_products_product_id
+
+  - name: fct_order_items
+    columns:
+      - name: order_item_key
+        data_tests:
+          - unique:
+              name: unique_fct_order_items_order_item_key
+          - not_null:
+              name: not_null_fct_order_items_order_item_key
+
+      - name: product_id
+        data_tests:
+          - not_null:
+              name: not_null_fct_order_items_product_id
+          - relationships:
+              name: valid_fct_order_items_product
+              arguments:
+                to: ref('dim_products')
+                field: product_id
+
+
+FILE: tests/assert_valid_order_item_values.sql
+
+select
+    order_item_key,
+    order_id,
+    line_number,
+    product_id,
+    quantity,
+    unit_price
+from {{ ref('fct_order_items') }}
+where quantity is null
+   or quantity <= 0
+   or unit_price is null
+   or unit_price < 0
+
+
+CLEAN FILE: seeds/retail_order_items.csv
+
+order_item_key,order_id,line_number,product_id,quantity,unit_price
+1001-1,1001,1,P100,2,10.00
+1001-2,1001,2,P200,1,25.00
+1002-1,1002,1,P100,3,10.00
+
+
+DELIBERATELY FAILING VERSION: seeds/retail_order_items.csv
+
+order_item_key,order_id,line_number,product_id,quantity,unit_price
+1001-1,1001,1,P100,2,10.00
+1001-2,1001,2,P200,1,25.00
+1002-1,1002,1,P100,3,10.00
+1001-1,1001,1,P100,1,10.00
+1003-1,1003,1,P999,0,-2.00
+
+
+REFERENCE PRODUCT SEED: seeds/retail_products.csv
+
+product_id,product_name
+P100,Canvas Tote
+P200,Travel Mug
+
+Verified course plan date: 2026-11-04

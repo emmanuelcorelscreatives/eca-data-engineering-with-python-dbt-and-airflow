@@ -1,0 +1,34 @@
+Data Engineering with Python, dbt and Airflow — Lesson 23: Documentation
+Resource: Retail reporting documentation example
+Purpose: An example model-properties entry to adapt and merge into the existing dbt YAML file without removing existing tests.
+
+models:
+  - name: rpt_daily_sales
+    description: >
+      One row per order_date and currency_code from fct_order_lines.
+      Counts upstream order-line rows and sums line_net_amount within each currency.
+      This model does not convert currencies.
+    config:
+      meta:
+        owner: Retail analytics
+    columns:
+      - name: order_date
+        description: >
+          Date carried from fct_order_lines and used to group reporting rows.
+          Confirm the upstream time-zone rule before interpreting it as a local trading day.
+      - name: currency_code
+        description: >
+          Currency code carried from fct_order_lines. Amounts are grouped separately
+          by this code; this model performs no currency conversion.
+      - name: order_line_count
+        description: >
+          Number of upstream order-line rows for this date and currency;
+          not a distinct count of orders.
+      - name: net_sales_amount
+        description: >
+          Sum of fct_order_lines.line_net_amount for this date and currency.
+          No currency conversion is applied in this model.
+
+Adaptation: Merge these fields into the existing rpt_daily_sales entry; keep its existing data_tests and other properties. Replace the example owner with the accountable team for your project. Check every description against your actual SQL and upstream definitions before generating documentation.
+
+Verified course plan date: 2026-11-04

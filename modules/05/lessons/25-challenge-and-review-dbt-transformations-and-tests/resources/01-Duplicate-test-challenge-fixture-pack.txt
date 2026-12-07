@@ -1,0 +1,54 @@
+Data Engineering with Python, dbt and Airflow — Lesson 25: Challenge and review: dbt transformations and tests
+Resource: Duplicate test challenge fixture pack
+Purpose: Provides the exact negative fixture, clean fixture, challenge model, initial misconfiguration, and corrected test configuration used in the demonstration.
+
+FILE: seeds/challenge_orders_negative.csv
+order_id,customer_id,order_status,order_total
+1001,201,completed,39.90
+1002,202,completed,14.50
+1002,203,returned,14.50
+1003,204,shipped,22.00
+
+FILE: seeds/challenge_orders_clean.csv
+order_id,customer_id,order_status,order_total
+1001,201,completed,39.90
+1002,202,completed,14.50
+1004,203,returned,14.50
+1003,204,shipped,22.00
+
+FILE: models/challenge/qa_orders_fixture.sql — NEGATIVE RUN
+select *
+from {{ ref('challenge_orders_negative') }}
+
+FILE: models/challenge/qa_orders_fixture.yml — INITIAL MISCONFIGURATION
+version: 2
+
+models:
+  - name: qa_orders_fixture
+    description: "Challenge-only model for proving the order key test."
+    columns:
+      - name: order_id
+        description: "Expected unique order identifier."
+      - name: customer_id
+        data_tests:
+          - unique
+
+FILE: models/challenge/qa_orders_fixture.yml — CORRECTED CONFIGURATION
+version: 2
+
+models:
+  - name: qa_orders_fixture
+    description: "Challenge-only model for proving the order key test."
+    columns:
+      - name: order_id
+        description: "Expected unique order identifier."
+        data_tests:
+          - unique
+      - name: customer_id
+
+FILE: models/challenge/qa_orders_fixture.sql — PASSING RERUN
+select *
+from {{ ref('challenge_orders_clean') }}
+
+
+Verified course plan date: 2026-11-04

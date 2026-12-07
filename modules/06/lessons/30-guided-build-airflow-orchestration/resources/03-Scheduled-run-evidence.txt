@@ -1,0 +1,15 @@
+Data Engineering with Python, dbt and Airflow — Lesson 30: Guided build: Airflow orchestration
+Resource: Scheduled-run evidence
+Purpose: Keep a compact, factual record of the demonstrated interval and publication gate.
+
+DAG file and tested job configuration retained: ______
+Scheduled run identifier: ______
+Data interval start and end shown by Airflow: ______
+Input path checked by ready_file: ______
+Both ingestion task outcomes and relevant log locations: ______
+build_core outcome and dbt selection: ______
+check_core outcome and required tests included: ______
+publish_reporting start, outcome, and log location: ______
+Evidence that publication started only after the checks succeeded: ______
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,25 @@
+Data Engineering with Python, dbt and Airflow — Lesson 31: Challenge and review: Airflow orchestration
+Resource: Review commands
+Purpose: Commands for three separately named runs and an inspectable publication marker.
+
+Run from the Compose project directory. Save the Python resource as dags/retail_publish_gate_review.py.
+
+mkdir -p dags/review_artifacts
+rm -f dags/review_artifacts/review_input.csv dags/review_artifacts/published.flag
+docker compose exec airflow-worker airflow dags trigger -r review_unsafe retail_publish_gate_review
+
+After reviewing review_unsafe, edit the Dag file: change publish's trigger_rule from 'all_done' to 'all_success'. Save and allow Airflow to parse the changed file.
+
+rm -f dags/review_artifacts/published.flag
+docker compose exec airflow-worker airflow dags trigger -r review_blocked retail_publish_gate_review
+test ! -e dags/review_artifacts/published.flag && echo blocked
+
+After reviewing review_blocked, supply the controlled input:
+
+printf 'order_id\n1001\n' > dags/review_artifacts/review_input.csv
+docker compose exec airflow-worker airflow dags trigger -r review_recovered retail_publish_gate_review
+cat dags/review_artifacts/published.flag
+
+Wait for each run to finish in Airflow before checking its marker or triggering the next run. The marker commands affect only this review directory.
+
+Verified course plan date: 2026-11-04

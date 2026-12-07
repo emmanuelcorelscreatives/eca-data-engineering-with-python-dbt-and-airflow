@@ -1,0 +1,15 @@
+Data Engineering with Python, dbt and Airflow — Lesson 33: Incremental correctness
+Resource: Rebuild comparison checklist
+Purpose: Keep a real retail-data comparison bounded and repeatable.
+
+1. Record the exact source drop or historical interval and the rows included in the sample.
+2. Record the incremental run and capture its output before building a reference.
+3. Build the reference from the same source slice and transformation logic in a separate target.
+4. Compare row keys and reporting fields at the table's declared grain; retain every mismatching key.
+5. Compare row counts and financial totals for the same slice.
+6. Investigate discrepancies in the source and incremental selection or update behavior.
+7. Reprocess the affected rows and repeat both comparisons; keep the queries and results with the run record.
+
+Technical grounding: PostgreSQL documents session-scoped temporary tables. ([postgresql.org](https://www.postgresql.org/docs/18/sql-createtable.html)) PostgreSQL documents conflict-based updates for keyed inserts. ([postgresql.org](https://www.postgresql.org/docs/current/sql-insert.html)) PostgreSQL documents null-aware IS DISTINCT FROM comparisons. ([postgresql.org](https://www.postgresql.org/docs/current/functions-comparison.html)) dbt documents how unique keys identify rows to update in incremental models. ([docs.getdbt.com](https://docs.getdbt.com/docs/build/incremental-models)) dbt documents that a full-refresh run rebuilds an incremental target. ([docs.getdbt.com](https://docs.getdbt.com/docs/build/incremental-models))
+
+Verified course plan date: 2026-11-04

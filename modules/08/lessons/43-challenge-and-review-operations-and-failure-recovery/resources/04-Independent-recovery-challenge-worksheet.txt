@@ -1,0 +1,27 @@
+Data Engineering with Python, dbt and Airflow — Lesson 43: Challenge and review: Operations and failure recovery
+Resource: Independent recovery challenge worksheet
+Purpose: Guide approximately 85 minutes of independent practice on a changed API-extraction failure boundary.
+
+Use a separate controlled practice run, not the recovered file run. Arrange for a later API page to fail after an earlier page has been read; keep the original request and failure evidence.
+
+Suggested practice time: 85 minutes.
+1. Inspect and record the selected run ID, data interval, last successful task, first failed task, and dependent task states. (10 minutes)
+2. Preserve request parameters, failed response, page number or cursor, task attempt and log, and evidence of any partial output. (15 minutes)
+3. Check the existing runbook and idempotency rules. Decide whether a cleared extraction would reuse, replace, or duplicate partial output. Write the reason before acting. (15 minutes)
+4. Correct the cause in the controlled practice source or its access configuration. Amend the runbook for this failure boundary. Recover only the task instances justified by the recorded decision. (20 minutes)
+5. Calculate expectations from the controlled input, then compare accepted keys and counts, rejects, and reporting totals with warehouse results. Keep actual query results and any new failure evidence. (20 minutes)
+6. Record what changed, why it was safe, whether results matched expectations, and the final incident state. (5 minutes)
+
+Run and interval: __________
+Failed page or cursor: __________
+Request and response evidence: __________
+Partial output found: __________
+First failed boundary: __________
+Safe-retry decision and idempotency evidence: __________
+Runbook amendment: __________
+Tasks cleared, if any: __________
+Expected accepted keys, count, rejects, and reporting total: __________
+Observed accepted keys, count, rejects, and reporting total: __________
+Remaining discrepancy or closure reason: __________
+
+Verified course plan date: 2026-11-04

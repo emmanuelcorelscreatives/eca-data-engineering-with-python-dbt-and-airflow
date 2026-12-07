@@ -1,0 +1,298 @@
+Data Engineering with Python, dbt and Airflow — Lesson 24: Guided build: dbt transformations and tests
+Resource: Retail dbt project file bundle
+Purpose: Complete copyable files for the isolated PostgreSQL fixture, dbt models, declarations, documentation, tests, and reporting inspection.
+
+Use Python 3.10 or later with dbt-core==1.10.23 and dbt-postgres==1.10.0. The PostgreSQL database and connection environment variables PGHOST, PGPORT, PGDATABASE, PGUSER, and PGPASSWORD come from the existing local platform. The connected role needs permission to create schemas and tables in this training database. Save each section at its indicated path. Run commands from the retail_dbt directory. The fixture replaces data only in the dedicated retail_lesson24_raw tables.
+
+FILE: retail_dbt/profiles/profiles.yml
+retail_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('PGHOST') }}"
+      port: "{{ env_var('PGPORT') | int }}"
+      dbname: "{{ env_var('PGDATABASE') }}"
+      user: "{{ env_var('PGUSER') }}"
+      password: "{{ env_var('PGPASSWORD', '') }}"
+      schema: retail_lesson24
+      threads: 2
+
+FILE: retail_dbt/dbt_project.yml
+name: retail_dbt
+version: '1.0.0'
+config-version: 2
+profile: retail_dbt
+model-paths: ['models']
+test-paths: ['tests']
+models:
+  retail_dbt:
+    +materialized: table
+
+FILE: retail_dbt/fixtures/lesson24.sql
+BEGIN;
+CREATE SCHEMA IF NOT EXISTS retail_lesson24_raw;
+CREATE TABLE IF NOT EXISTS retail_lesson24_raw.products (
+    product_id text NOT NULL,
+    category text NOT NULL,
+    loaded_at timestamptz NOT NULL
+);
+CREATE TABLE IF NOT EXISTS retail_lesson24_raw.order_lines (
+    order_id text NOT NULL,
+    line_number integer NOT NULL,
+    order_date date NOT NULL,
+    product_id text NOT NULL,
+    quantity integer NOT NULL,
+    unit_price numeric(12, 2) NOT NULL,
+    loaded_at timestamptz NOT NULL
+);
+TRUNCATE TABLE retail_lesson24_raw.order_lines, retail_lesson24_raw.products;
+INSERT INTO retail_lesson24_raw.products
+    (product_id, category, loaded_at)
+VALUES
+    ('P01', 'drinks', current_timestamp),
+    ('P02', 'pantry', current_timestamp);
+INSERT INTO retail_lesson24_raw.order_lines
+    (order_id, line_number, order_date, product_id, quantity, unit_price, loaded_at)
+VALUES
+    ('O1001', 1, DATE '2026-10-01', 'P01', 2, 10.00, current_timestamp),
+    ('O1001', 2, DATE '2026-10-01', 'P02', 1, 15.00, current_timestamp),
+    ('O1002', 1, DATE '2026-10-02', 'P01', 3, 4.00, current_timestamp);
+COMMIT;
+
+FILE: retail_dbt/models/sources.yml
+version: 2
+sources:
+  - name: retail_raw
+    description: 'Accepted retail inputs owned by the retail ingestion team. Fixture rows are loaded into an isolated training schema.'
+    schema: retail_lesson24_raw
+    tables:
+      - name: order_lines
+        description: 'One accepted sales line per order_id and line_number; loaded_at records fixture load time.'
+        columns:
+          - name: order_id
+            description: 'Retail order identifier; not unique by itself.'
+          - name: line_number
+            description: 'Line identifier within one order.'
+          - name: order_date
+            description: 'Business date of the order.'
+          - name: product_id
+            description: 'Identifier of the sold product.'
+          - name: quantity
+            description: 'Number of units on the sales line.'
+          - name: unit_price
+            description: 'Price per unit before tax and discounts.'
+          - name: loaded_at
+            description: 'Timestamp when this fixture row was loaded.'
+      - name: products
+        description: 'Product reference input with one row per product_id; owned by the retail ingestion team.'
+        columns:
+          - name: product_id
+            description: 'Unique product identifier.'
+          - name: category
+            description: 'Reporting category for this product.'
+          - name: loaded_at
+            description: 'Timestamp when this fixture row was loaded.'
+
+FILE: retail_dbt/models/staging/stg_order_lines.sql
+select
+    order_id,
+    line_number,
+    order_date,
+    product_id,
+    quantity,
+    unit_price
+from {{ source('retail_raw', 'order_lines') }}
+
+FILE: retail_dbt/models/staging/stg_products.sql
+select
+    product_id,
+    category
+from {{ source('retail_raw', 'products') }}
+
+FILE: retail_dbt/models/staging/schema.yml
+version: 2
+models:
+  - name: stg_order_lines
+    description: 'Retail analytics-owned staging table. One accepted sales line per order_id and line_number; no aggregation.'
+    columns:
+      - name: order_id
+        description: 'Order identifier; part of the composite line grain.'
+        data_tests: [not_null]
+      - name: line_number
+        description: 'Line identifier within an order; part of the composite line grain.'
+        data_tests: [not_null]
+      - name: order_date
+        description: 'Business date used by daily reporting.'
+        data_tests: [not_null]
+      - name: product_id
+        description: 'Sold product identifier; must match a staged product.'
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_products')
+                field: product_id
+      - name: quantity
+        description: 'Units sold on this line.'
+        data_tests: [not_null]
+      - name: unit_price
+        description: 'Price per unit in the fixture currency, before tax and discounts.'
+        data_tests: [not_null]
+  - name: stg_products
+    description: 'Retail analytics-owned product staging table. One row per product_id.'
+    columns:
+      - name: product_id
+        description: 'Stable product identifier used for the line-to-product join.'
+        data_tests: [not_null, unique]
+      - name: category
+        description: 'Product reporting category.'
+        data_tests: [not_null]
+
+FILE: retail_dbt/models/intermediate/int_order_lines.sql
+select
+    l.order_id,
+    l.line_number,
+    l.order_date,
+    l.product_id,
+    p.category,
+    l.quantity,
+    l.unit_price,
+    l.quantity * l.unit_price as line_amount
+from {{ ref('stg_order_lines') }} as l
+left join {{ ref('stg_products') }} as p
+    on l.product_id = p.product_id
+
+FILE: retail_dbt/models/intermediate/schema.yml
+version: 2
+models:
+  - name: int_order_lines
+    description: 'Retail analytics-owned enriched sales lines. Grain remains one row per order_id and line_number. A left join retains an unmatched line for testing.'
+    columns:
+      - name: order_id
+        description: 'Order identifier; first part of the line grain.'
+        data_tests: [not_null]
+      - name: line_number
+        description: 'Line identifier within the order; second part of the line grain.'
+        data_tests: [not_null]
+      - name: order_date
+        description: 'Business date of the sales line.'
+        data_tests: [not_null]
+      - name: product_id
+        description: 'Product identifier from the sales line.'
+        data_tests: [not_null]
+      - name: category
+        description: 'Category obtained from the product reference input.'
+        data_tests: [not_null]
+      - name: quantity
+        description: 'Units sold on the line.'
+        data_tests: [not_null]
+      - name: unit_price
+        description: 'Unit price in the fixture currency.'
+        data_tests: [not_null]
+      - name: line_amount
+        description: 'Quantity multiplied by unit price; before tax and discounts.'
+        data_tests: [not_null]
+
+FILE: retail_dbt/models/reporting/rpt_daily_category_sales.sql
+select
+    order_date,
+    category,
+    count(*) as order_line_count,
+    sum(line_amount) as gross_sales
+from {{ ref('int_order_lines') }}
+group by order_date, category
+
+FILE: retail_dbt/models/reporting/schema.yml
+version: 2
+models:
+  - name: rpt_daily_category_sales
+    description: 'Retail analytics-owned daily category reporting table. One row per order_date and category. Gross sales is quantity times unit price, before tax or discounts; no refunds or currency conversion are modeled.'
+    columns:
+      - name: order_date
+        description: 'Business date of the source order lines; part of the reporting grain.'
+        data_tests: [not_null]
+      - name: category
+        description: 'Product category; part of the reporting grain.'
+        data_tests: [not_null]
+      - name: order_line_count
+        description: 'Number of sales lines in the date-and-category group, not distinct orders.'
+        data_tests: [not_null]
+      - name: gross_sales
+        description: 'Sum of quantity times unit price in the fixture currency, before tax and discounts.'
+        data_tests: [not_null]
+
+FILE: retail_dbt/tests/assert_order_line_grain.sql
+select order_id, line_number, count(*) as duplicate_count
+from {{ ref('stg_order_lines') }}
+group by order_id, line_number
+having count(*) > 1
+
+FILE: retail_dbt/tests/assert_valid_sales_lines.sql
+select order_id, line_number, quantity, unit_price
+from {{ ref('stg_order_lines') }}
+where quantity <= 0 or unit_price < 0
+
+FILE: retail_dbt/tests/assert_intermediate_line_grain.sql
+select order_id, line_number, count(*) as duplicate_count
+from {{ ref('int_order_lines') }}
+group by order_id, line_number
+having count(*) > 1
+
+FILE: retail_dbt/tests/assert_nonnegative_line_amount.sql
+select order_id, line_number, line_amount
+from {{ ref('int_order_lines') }}
+where line_amount < 0
+
+FILE: retail_dbt/tests/assert_reporting_grain.sql
+select order_date, category, count(*) as duplicate_count
+from {{ ref('rpt_daily_category_sales') }}
+group by order_date, category
+having count(*) > 1
+
+FILE: retail_dbt/tests/assert_reporting_reconciles.sql
+with intermediate_totals as (
+    select count(*) as line_count,
+           coalesce(sum(line_amount), 0) as amount
+    from {{ ref('int_order_lines') }}
+), reporting_totals as (
+    select coalesce(sum(order_line_count), 0) as line_count,
+           coalesce(sum(gross_sales), 0) as amount
+    from {{ ref('rpt_daily_category_sales') }}
+)
+select
+    i.line_count as intermediate_lines,
+    r.line_count as reporting_lines,
+    i.amount as intermediate_amount,
+    r.amount as reporting_amount
+from intermediate_totals as i
+cross join reporting_totals as r
+where i.line_count <> r.line_count or i.amount <> r.amount
+
+FILE: retail_dbt/checks/lesson24_report.sql
+select order_date, category, order_line_count, gross_sales
+from retail_lesson24.rpt_daily_category_sales
+order by order_date, category;
+select 'raw' as layer, count(*) as line_count,
+       coalesce(sum(quantity * unit_price), 0) as total_amount
+from retail_lesson24_raw.order_lines
+union all
+select 'intermediate', count(*), coalesce(sum(line_amount), 0)
+from retail_lesson24.int_order_lines
+union all
+select 'reporting', coalesce(sum(order_line_count), 0),
+       coalesce(sum(gross_sales), 0)
+from retail_lesson24.rpt_daily_category_sales;
+
+COMMANDS, from retail_dbt after saving files:
+dbt --version
+# Use --profiles-dir profiles for every dbt invocation below, or set DBT_PROFILES_DIR accordingly.
+dbt debug --profiles-dir profiles
+psql -v ON_ERROR_STOP=1 -f fixtures/lesson24.sql
+dbt build --profiles-dir profiles
+psql -v ON_ERROR_STOP=1 -f checks/lesson24_report.sql
+dbt docs generate --profiles-dir profiles
+
+Companion: use the practice directory for extracted files and a pinned requirements lock. Core 1.10.5 with the original unbounded transitive adapter dependencies failed current dependency resolution; the tested 1.10.23 environment is pinned separately. A total-only check can miss offsetting category errors; the companion adds a group-level comparison without removing the original test.
+
+Verified course plan date: 2026-11-04

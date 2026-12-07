@@ -1,0 +1,13 @@
+Data Engineering with Python, dbt and Airflow — Lesson 27: Scheduling and intervals
+Resource: Daily retail interval check
+Purpose: Practice separating the represented data day from file arrival and task execution.
+
+Convention: UTC calendar days; intervals include the start and exclude the end; filenames use the represented day's date.
+
+Worked case: orders_2026-10-20.csv represents 2026-10-20 00:00 UTC through, but not including, 2026-10-21 00:00 UTC. Expected arrival: 2026-10-21 00:45 UTC. Hypothetical task start: 2026-10-21 03:10 UTC. Select the October 20 file.
+
+Practice case: orders_2026-10-22.csv represents October 22 orders. Expected arrival: 2026-10-23 01:15 UTC. Hypothetical task start: 2026-10-23 05:00 UTC. Write the interval start: __________. Write the interval end: __________. Write the file to select: __________.
+
+Answer: start 2026-10-22 00:00 UTC; end 2026-10-23 00:00 UTC; select orders_2026-10-22.csv. The arrival and task-start timestamps do not change that interval.
+
+Verified course plan date: 2026-11-04

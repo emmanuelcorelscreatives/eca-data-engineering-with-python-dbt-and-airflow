@@ -1,0 +1,37 @@
+Data Engineering with Python, dbt and Airflow — Lesson 43: Challenge and review: Operations and failure recovery
+Resource: Recovery runbook branch and evidence sheet
+Purpose: Record the changed failure boundary, the narrowly scoped recovery, and observed data checks.
+
+Practice case: landing succeeded; file extraction failed.
+
+Run ID: __________   Data interval: __________
+First failed task and attempt: __________
+Last successful upstream task: __________
+Tasks not completed: __________
+Original source-drop location: __________
+Preserved landing-copy location: __________
+Landing-recorded fingerprint: __________
+Fingerprint checked against preserved copy: __________
+Failed log retained at: __________
+Path attempted by extractor: __________
+Path recorded by landing: __________
+Worker-side readability check before repair: __________
+Cause and access repair: __________
+Worker-side readability check after repair: __________
+
+Runbook decision: If landing succeeded for this run but extraction failed, compare the two paths, confirm the preserved copy and its fingerprint, and test access in the environment that executes extraction. Repair the path or mount without editing the preserved copy. Clear the failed extraction task instance and any downstream tasks already in terminal upstream_failed states for this run after access is restored. Inspect states first and restrict the selection to this extraction branch. Do not clear successful landing, other intervals, or unrelated tasks. If a later task fails, stop and investigate that new boundary.
+
+Baseline accepted count and amount for business date: __________
+Baseline reporting count and amount, or absence of row: __________
+Cleared task and run ID: __________
+Post-recovery drop accepted count and amount: __________
+Post-recovery date accepted count and amount: __________
+Duplicate order-line keys: __________
+Post-recovery reporting count and amount: __________
+Other rejects or discrepancies: __________
+Observed result versus input-derived expectation: __________
+Reason for runbook change and incident disposition: __________
+
+Practice input expectations: new drop = 3 lines, 46.00; date including the stipulated one-line baseline = 4 lines, 58.00; duplicate keys = 0. Enter observed values from queries, never the expected values in place of observations.
+
+Verified course plan date: 2026-11-04

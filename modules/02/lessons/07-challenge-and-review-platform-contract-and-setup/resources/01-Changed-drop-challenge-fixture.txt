@@ -1,0 +1,26 @@
+Data Engineering with Python, dbt and Airflow — Lesson 7: Challenge and review: Platform contract and setup
+Resource: Changed-drop challenge fixture
+Purpose: Provides the changed input and deliberately stale setting used in the demonstration.
+
+Use the platform skeleton from the preceding lesson. For the example commands, its Compose service is named warehouse, and its PostgreSQL database and role are both named retail. Run commands from the repository root. Keep existing warehouse credentials in their established local configuration; do not add a password to the verification record.
+
+Save as contracts/retail_source_contract.txt:
+Retail orders source notice
+Owner: retail operations
+Named drop: orders_2026-10-31.csv
+Approved directory for this drop: data/drops/retail
+Expected full relative path: data/drops/retail/orders_2026-10-31.csv
+Change to investigate: this approved drop directory replaces data/incoming/retail for the named drop.
+
+Place this exercise input at data/drops/retail/orders_2026-10-31.csv:
+order_id,customer_id,order_date,amount
+R1001,C2001,2026-10-31,24.50
+R1002,C2002,2026-10-31,11.00
+
+For the before state, the existing .env must contain this deliberately stale line:
+RETAIL_DROP_DIR=data/incoming/retail
+
+Do not relocate the exercise input to make the stale setting pass. After diagnosing the mismatch, change only that line to:
+RETAIL_DROP_DIR=data/drops/retail
+
+Verified course plan date: 2026-11-04

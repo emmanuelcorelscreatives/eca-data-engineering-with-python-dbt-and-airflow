@@ -1,0 +1,10 @@
+Data Engineering with Python, dbt and Airflow — Lesson 3: Source contracts
+Resource: orders_2026-10-15.csv
+Purpose: Small illustrative order drop for comparing a filename, header, and optional field with the contract.
+
+order_id,line_number,ordered_at_utc,product_id,quantity,unit_price_usd,customer_id
+O-1042,1,2026-10-15T14:30:00Z,P-009,2,19.95,
+O-1042,2,2026-10-15T14:30:00Z,P-010,1,5.00,C-77
+
+
+Verified course plan date: 2026-11-04

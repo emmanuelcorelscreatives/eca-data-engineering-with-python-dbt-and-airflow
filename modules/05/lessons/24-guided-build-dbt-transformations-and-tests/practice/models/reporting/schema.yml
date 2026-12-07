@@ -1,0 +1,17 @@
+version: 2
+models:
+  - name: rpt_daily_category_sales
+    description: 'Retail analytics-owned daily category reporting table. One row per order_date and category. Gross sales is quantity times unit price, before tax or discounts; no refunds or currency conversion are modeled.'
+    columns:
+      - name: order_date
+        description: 'Business date of the source order lines; part of the reporting grain.'
+        data_tests: [not_null]
+      - name: category
+        description: 'Product category; part of the reporting grain.'
+        data_tests: [not_null]
+      - name: order_line_count
+        description: 'Number of sales lines in the date-and-category group, not distinct orders.'
+        data_tests: [not_null]
+      - name: gross_sales
+        description: 'Sum of quantity times unit price in the fixture currency, before tax and discounts.'
+        data_tests: [not_null]

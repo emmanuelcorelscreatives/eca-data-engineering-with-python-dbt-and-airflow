@@ -1,0 +1,19 @@
+Data Engineering with Python, dbt and Airflow — Lesson 19: Challenge and review: Warehouse staging and modeling
+Resource: warehouse_review.txt
+Purpose: A concise record of the independent warehouse review and the evidence supporting a modeling correction.
+
+Input slice: [identify the accepted source records, drop, or reporting interval]
+Expected fact grain: one row per [source business key]
+Financial measure and inclusion rule: [expression and any accepted-record filter]
+Source count and sales total: [paste observed query and result]
+First fact count and sales total: [paste observed query and result]
+Repeated or missing source IDs: [paste diagnostic query and result]
+Relevant join inputs: [paste records and their effective dates]
+Join change: [paste original and corrected join conditions]
+Repaired fact count and sales total: [paste observed query and result]
+Category matches per source line: [paste observed query and result]
+Reason for the change: [explain how the input records caused the difference and why the revised rule resolves it]
+Remaining exceptions, if any: [identify IDs and amounts; do not mark the review reconciled while exceptions remain]
+
+
+Verified course plan date: 2026-11-04

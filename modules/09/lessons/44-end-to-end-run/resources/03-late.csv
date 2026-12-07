@@ -1,0 +1,9 @@
+Data Engineering with Python, dbt and Airflow — Lesson 44: End-to-end run
+Resource: late.csv
+Purpose: Later-arriving correction to the earlier R100 order.
+
+order_id,order_date,quantity,unit_price,updated_at
+R100,2026-10-01,3,10.00,2026-10-04T09:00:00Z
+
+
+Verified course plan date: 2026-11-04

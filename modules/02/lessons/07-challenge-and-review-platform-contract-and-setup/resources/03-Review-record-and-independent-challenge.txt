@@ -1,0 +1,22 @@
+Data Engineering with Python, dbt and Airflow — Lesson 7: Challenge and review: Platform contract and setup
+Resource: Review record and independent challenge
+Purpose: Keeps the input, observations, correction, and reason together; sets an approximately 80-minute independent practice task.
+
+Save as verification/setup_review_note.txt and fill in the observed outcomes after running the checks:
+
+Changed input or failure introduced:
+Source notice or connection requirement consulted:
+Named input and approved relative path, if applicable:
+Before-record file: verification/setup_review_before.txt
+Before observation and exit status:
+Specific mismatch diagnosed:
+Single correction made, including old and new value where applicable:
+Reason this correction matches the requirement:
+Warehouse connection route and command actually tested:
+After-record file: verification/setup_review_after.txt
+After observation and exit status:
+Remaining issue, if any:
+
+Independent practice, approximately 80 minutes outside video time: Rebuild your own stage-one platform skeleton and contract from the stage brief. Introduce either an approved drop-location change or a failed warehouse connection. Keep a copy of the changed input or failure condition. Record a before check, correct the cause, rerun the same checks, and complete the review note using observed results. A changed path must be checked against the approved drop location; a connection repair must be verified through the route it is supposed to serve.
+
+Verified course plan date: 2026-11-04

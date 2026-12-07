@@ -1,0 +1,42 @@
+Data Engineering with Python, dbt and Airflow — Lesson 4: Local platform
+Resource: Local platform commands
+Purpose: Repeatable startup, version, connectivity, and shutdown commands.
+
+In a Linux-style shell with Docker running:
+
+docker info
+docker compose version
+mkdir -p retail-local
+cd retail-local
+
+Save compose.yaml and Dockerfile.tools from the accompanying resources in this directory. Create a file named .env here containing one line:
+POSTGRES_PASSWORD=replace_with_your_own_private_local_password
+Replace the example value before starting. Keep .env private. If PostgreSQL has already initialized its named volume, editing .env does not change that database's existing password.
+
+docker compose config -q
+docker compose up -d warehouse airflow
+docker compose ps
+
+docker compose exec warehouse pg_isready -U retail_local -d retail
+docker compose exec warehouse psql -U retail_local -d retail -c 'select current_database(), current_user;'
+
+docker compose run --build --rm tools python --version
+docker compose run --rm tools dbt --version
+
+docker compose run --rm tools python -c "import os, psycopg2; c=psycopg2.connect(host='warehouse', dbname='retail', user='retail_local', password=os.environ['PGPASSWORD'], connect_timeout=5); cur=c.cursor(); cur.execute('select current_database(), current_user'); print(cur.fetchone()); c.close()"
+
+Open http://localhost:8080 in your browser. To read the generated Airflow login password privately:
+docker compose exec airflow cat /opt/airflow/simple_auth_manager_passwords.json.generated
+
+If a service needs inspection:
+docker compose logs --tail=80 warehouse
+docker compose logs --tail=80 airflow
+
+When finished, retain the named volumes with:
+docker compose down
+
+To restart from the same directory:
+docker compose up -d warehouse airflow
+
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,17 @@
+Data Engineering with Python, dbt and Airflow — Lesson 45: Lineage
+Resource: Lineage demonstration commands
+Purpose: Run from the repository root with the course platform's existing PostgreSQL connection settings. Saved dbt manifests describe model dependencies; saved run results describe executed nodes, so retain both for the specific build. ([docs.getdbt.com](https://docs.getdbt.com/reference/artifacts/manifest-json?version=1.12&utm_source=openai))
+
+macOS/Linux shell:
+python3 tests/file_sha256.py landing/orders_2026-10-31.csv
+python3 tests/file_sha256.py tests/lineage_demo.sql
+psql -X -v ON_ERROR_STOP=1 -v source_sha256="$(python3 tests/file_sha256.py landing/orders_2026-10-31.csv)" -v transform_sha256="$(python3 tests/file_sha256.py tests/lineage_demo.sql)" -f tests/lineage_demo.sql
+
+Windows PowerShell, if the Python launcher is named py:
+$sourceHash = py tests/file_sha256.py landing/orders_2026-10-31.csv
+$transformHash = py tests/file_sha256.py tests/lineage_demo.sql
+psql -X -v ON_ERROR_STOP=1 -v "source_sha256=$sourceHash" -v "transform_sha256=$transformHash" -f tests/lineage_demo.sql
+
+The SQL script prints every query result in one psql session; its temporary tables disappear when that session ends. Set your established PostgreSQL connection variables before running the command if your environment needs them.
+
+Verified course plan date: 2026-11-04

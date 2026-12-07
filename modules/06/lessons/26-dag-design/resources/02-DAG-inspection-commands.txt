@@ -1,0 +1,11 @@
+Data Engineering with Python, dbt and Airflow — Lesson 26: DAG design
+Resource: DAG inspection commands
+Purpose: Check parsing, task boundaries, and the DAG definition without running the retail jobs.
+
+airflow dags list-import-errors --local
+airflow dags list --local
+airflow tasks list retail_pipeline
+
+After Airflow loads the DAG, open retail_pipeline in the Airflow interface and inspect Graph view to check the dependency order.
+
+Verified course plan date: 2026-11-04

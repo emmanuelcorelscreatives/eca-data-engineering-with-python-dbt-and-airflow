@@ -1,0 +1,47 @@
+Data Engineering with Python, dbt and Airflow — Lesson 2: Data requirements
+Resource: Retail reporting requirements worksheet
+Purpose: A copyable example and a compact template for recording the four reporting decisions.
+
+# Retail reporting requirements
+
+Reporting dataset: completed in-store sales for one retail operation.
+
+## Grain
+One record per sold item line in a completed store sale; not one record per sale or per store-day.
+
+Interpretation example (made up): sale S-104, line 1, one notebook; sale S-104, line 2, two pens. Two records, not three.
+
+## Freshness
+For each calendar day in America/New_York, completed sales for that day are available by 09:00 on the following calendar day in the same time zone.
+
+## Owner
+Retail operations lead: accountable for approving the meaning and expected availability of this dataset.
+
+## Reporting consumers
+Store managers: compare daily store activity.
+Finance analysts: review daily sales patterns.
+
+---
+
+# Your dataset
+
+Reporting dataset: [Name the reporting subject and its scope.]
+
+## Grain
+One record represents [one precisely described business event or entity]. It does not represent [a likely competing interpretation].
+
+Interpretation example: [Describe one small hypothetical case and the number of records it produces.]
+
+## Freshness
+Data for [the reporting period and time zone] is available to reporting consumers by [time and date relative to that period].
+
+## Owner
+[Accountable person or role]: [What decisions about meaning and availability they approve.]
+
+## Reporting consumers
+[Role]: [Reporting decision or comparison they make.]
+[Role]: [Reporting decision or comparison they make.]
+
+Read-back check: Can someone else identify one record, the reporting deadline, the accountable owner, and the intended consumers without asking you to fill in a missing assumption?
+
+Verified course plan date: 2026-11-04

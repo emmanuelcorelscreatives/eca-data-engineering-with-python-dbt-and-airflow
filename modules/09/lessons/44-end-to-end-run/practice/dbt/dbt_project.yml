@@ -1,0 +1,9 @@
+name: retail_capstone
+version: '1.0'
+config-version: 2
+profile: retail_capstone
+model-paths: [models]
+test-paths: [tests]
+models:
+  retail_capstone:
+    +materialized: table

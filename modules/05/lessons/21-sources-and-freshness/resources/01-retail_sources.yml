@@ -1,0 +1,30 @@
+Data Engineering with Python, dbt and Airflow — Lesson 21: Sources and freshness
+Resource: retail_sources.yml
+Purpose: Provides the complete dbt source declaration used in the retail PostgreSQL demonstration.
+
+version: 2
+
+sources:
+  - name: retail_raw
+    description: Raw retail inputs loaded by the Python ingestion jobs.
+    database: retail
+    schema: raw
+    config:
+      loaded_at_field: ingested_at
+    tables:
+      - name: orders
+        identifier: retail_orders
+        description: Accepted order rows from the daily retail file.
+        config:
+          freshness:
+            warn_after: {count: 26, period: hour}
+            error_after: {count: 30, period: hour}
+      - name: product_catalog
+        identifier: retail_products
+        description: Product rows loaded from the controlled catalog API.
+        config:
+          freshness:
+            warn_after: {count: 7, period: hour}
+            error_after: {count: 9, period: hour}
+
+Verified course plan date: 2026-11-04

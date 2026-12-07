@@ -1,0 +1,65 @@
+Data Engineering with Python, dbt and Airflow — Lesson 17: Late-arriving data
+Resource: late_arrivals.txt
+Purpose: A completed example policy for deciding how delayed retail transactions and product references affect warehouse facts, relationships, and reports.
+
+Grain: one accepted order line per (order_id, order_line_id)
+Identity: (order_id, order_line_id)
+Amount: accepted line_amount, USD
+Reporting date: sold_on
+Discovery date: first_seen_on
+
+Starting state
+2026-10-05 | O-204 | 1 | P-10 | 40.00
+P-10 category: Kitchen
+October 5 total known on October 6: 40.00
+
+Delayed transaction
+sold_on=2026-10-05 | first_seen_on=2026-10-08
+O-205 | 1 | P-99 | 30.00
+Expected October 5 total after arrival: 70.00
+Repeated (O-205, 1): do not add another 30.00
+
+Before P-99 reference arrives
+Keep accepted O-205 line and its 30.00 amount
+Retain product_id=P-99
+P-99 relationship: inferred or unresolved
+Temporary reporting category: Unclassified
+
+Expected on October 8 for sales dated October 5
+Kitchen: 40.00
+Unclassified: 30.00
+All categories: 70.00
+Unresolved P-99 relationships: 1
+
+Delayed product reference
+product_id=P-99 | category=Accessories
+first_seen_on=2026-10-09 | effective_from=2026-10-01
+Resolve P-99 for O-205 on 2026-10-05
+Keep O-205 line 1 amount: 30.00
+
+Expected after October 9 reference for sales dated October 5
+Kitchen: 40.00
+Accessories: 30.00
+Unclassified: 0.00
+All categories: 70.00
+O-205 line count: 1
+Unresolved P-99 relationships for O-205: 0
+
+Alternative reference: P-99 Accessories effective_from=2026-10-07
+October 5 category for O-205: Unclassified
+October 5 overall sales total: 70.00
+Do not use a later product version for an earlier sale
+
+Impact rule
+Late transaction: revisit its sold_on date and dependent totals
+Late reference: revisit matching unresolved product IDs on applicable sale dates
+Refresh affected product and category groupings
+Preserve order-line identity and accepted amount
+Never assume a category applies outside its known effective dates
+
+Acceptance checks
+After late line: October 5 lines=2; total=70.00; Unclassified=30.00
+After October 1-effective reference: lines=2; total=70.00; Accessories=30.00; Unclassified=0.00
+If effective only October 7: October 5 category remains Unclassified
+
+Verified course plan date: 2026-11-04
