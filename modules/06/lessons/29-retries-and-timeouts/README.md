@@ -71,6 +71,13 @@ mismatch indicates a broken data invariant; `AirflowFailException` fails the
 task without using the remaining retry. This demo does not implement corrections
 for existing keys or a general exactly-once guarantee.
 
+## Count-invariant negative exercise
+
+Use the [separate bounded count-invariant fixture](practice/COUNT-INVARIANT.md)
+to prove a broken count fails on attempt 1 without consuming the configured
+retry. It requires a NEW empty disposable local database; no successful retry
+replay is needed. Timeout expiry is not claimed.
+
 ## Next lesson
 
 Next, schedule the complete ingestion-to-quality workflow.
