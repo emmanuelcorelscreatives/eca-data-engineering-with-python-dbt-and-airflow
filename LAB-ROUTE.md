@@ -8,6 +8,7 @@ handout with its header and footer still attached.
 
 | Material | Input and scope |
 |---|---|
+| [Schema checks](modules/03/lessons/10-schema-checks/practice/README.md) | Exact seven-line fixture; local quarantine diagnostics, repaired solution and whole-file guards; no warehouse writes. |
 | [Guided ingestion](modules/03/lessons/12-guided-build-python-ingestion/practice/README.md) | Three order records and two local catalog pages. Source-occurrence deduplication, not a warehouse merge. |
 | [Warehouse modeling](modules/04/lessons/18-guided-build-warehouse-staging-and-modeling/practice/README.md) | Its own accepted order-line and product rows. Separate grain and late-arrival fixtures. |
 | [Join challenge](modules/04/lessons/19-challenge-and-review-warehouse-staging-and-modeling/README.md) | Independent effective-dated categories and sale lines. Compare faulty and repaired results without modifying the warehouse exercise. |

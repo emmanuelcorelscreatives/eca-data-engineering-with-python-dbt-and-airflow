@@ -11,6 +11,13 @@ Quarantine missing or malformed records while retaining their diagnostic context
 - [fixtures/orders_sample.csv](resources/01-fixtures-orders_sample.csv) — Seven-record practice input for the demonstrated schema check.
 - [ingestion/schema_check.py](resources/02-ingestion-schema_check.py) — Complete runnable checker that separates accepted records from rejects with diagnostic context.
 
+## Local setup, exercise and solution
+
+Use the [complete local practice route](practice/README.md) for the exact
+extracted input, commands, expected diagnostics and worked repair. No external
+dependencies or service are required. Run the checker from a scratch copy of
+`practice/`, not from the repository root.
+
 ## Check your understanding
 
 Valid records and inspectable rejects follow separate paths.
