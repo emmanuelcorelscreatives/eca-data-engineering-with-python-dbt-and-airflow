@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta, timezone
 
 from airflow.sdk import dag, get_current_context, task
-from airflow.sdk.exceptions import AirflowFailException
+from airflow.exceptions import AirflowFailException
 from airflow.providers.postgres.hooks.postgres import PostgresHook
 
 # Use the ID of the PostgreSQL connection already configured in Airflow.
