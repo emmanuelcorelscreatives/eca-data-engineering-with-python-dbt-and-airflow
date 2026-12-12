@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: dim_products
+    columns:
+      - name: product_id
+        data_tests:
+          - unique:
+              name: unique_dim_products_product_id
+          - not_null:
+              name: not_null_dim_products_product_id
+
+  - name: fct_order_items
+    columns:
+      - name: order_item_key
+        data_tests:
+          - unique:
+              name: unique_fct_order_items_order_item_key
+          - not_null:
+              name: not_null_fct_order_items_order_item_key
+
+      - name: product_id
+        data_tests:
+          - not_null:
+              name: not_null_fct_order_items_product_id
+          - relationships:
+              name: valid_fct_order_items_product
+              arguments:
+                to: ref('dim_products')
+                field: product_id

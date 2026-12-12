@@ -1,0 +1,4 @@
+order_item_key,order_id,line_number,product_id,quantity,unit_price
+1001-1,1001,1,P100,2,10.00
+1001-2,1001,2,P200,1,25.00
+1002-1,1002,1,P100,3,10.00

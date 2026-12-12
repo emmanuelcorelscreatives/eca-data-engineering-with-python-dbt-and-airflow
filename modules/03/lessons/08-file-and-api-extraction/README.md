@@ -13,6 +13,13 @@ Read bounded file and controlled API batches with explicit encoding and paginati
 - [Extraction commands](resources/03-Extraction-commands.txt) — Commands for installing the HTTP client dependency and running the extraction from the repository root.
 - [Bounded extraction review](resources/04-Bounded-extraction-review.txt) — A compact review aid for confirming that file and API extraction limits are explicit and visible.
 
+## Local alternative with no external endpoint
+
+Use the [disposable loopback practice route](practice/README.md) for the exact
+CSV fixture and a clearly labeled synthetic offset-pagination API. The original
+external-endpoint example and handouts are unchanged; do not invoke their main
+entry point for this offline exercise.
+
 ## Check your understanding
 
 Both sources can be read in bounded, predictable batches.

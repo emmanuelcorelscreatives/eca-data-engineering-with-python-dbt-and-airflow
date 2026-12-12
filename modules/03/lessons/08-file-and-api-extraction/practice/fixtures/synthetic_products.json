@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "title": "Café Mug",
+    "price": 12.5,
+    "category": "training-example"
+  },
+  {
+    "id": 2,
+    "title": "Crème Hand Soap",
+    "price": 8.75,
+    "category": "training-example"
+  },
+  {
+    "id": 3,
+    "title": "Canvas Tote",
+    "price": 15.0,
+    "category": "training-example"
+  },
+  {
+    "id": 4,
+    "title": "Piñata Kit",
+    "price": 24.95,
+    "category": "training-example"
+  },
+  {
+    "id": 5,
+    "title": "Jalapeño Sauce",
+    "price": 6.25,
+    "category": "training-example"
+  },
+  {
+    "id": 6,
+    "title": "Résumé Notebook",
+    "price": 9.5,
+    "category": "training-example"
+  }
+]

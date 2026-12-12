@@ -1,0 +1,13 @@
+retail_lesson22:
+  target: lab
+  outputs:
+    lab:
+      type: postgres
+      host: "{{ env_var('PGHOST') }}"
+      port: "{{ env_var('PGPORT') | int }}"
+      dbname: "{{ env_var('PGDATABASE') }}"
+      user: "{{ env_var('PGUSER') }}"
+      password: "{{ env_var('PGPASSWORD', '') }}"
+      schema: retail_lesson22
+      threads: 1
+      connect_timeout: 5

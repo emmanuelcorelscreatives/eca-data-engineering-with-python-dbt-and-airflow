@@ -12,6 +12,13 @@ Produce a runnable platform skeleton and data contract from the stage brief.
 - [Setup commands](resources/02-Setup-commands.txt) — Run from the repository root after adding the skeleton files.
 - [Implementation references](resources/03-Implementation-references.txt) — Technical references for the supplied local setup.
 
+## Assembled scratch skeleton
+
+Use the [exact extracted skeleton and setup route](practice/README.md) instead of
+manually copying all the wrapped sections. This is the `db` / `retail` lesson 6
+configuration used by the corrected lesson 7 practice route. Docker execution
+is not verified here; lesson 4 has a separate configuration.
+
 ## Check your understanding
 
 You have a runnable skeleton and a documented contract for its inputs.

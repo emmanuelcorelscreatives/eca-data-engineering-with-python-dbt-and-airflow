@@ -1,0 +1,1 @@
+RETAIL_DROP_DIR=data/drops/retail

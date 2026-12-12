@@ -1,0 +1,24 @@
+name: retail_lesson22
+version: '1.0.0'
+config-version: 2
+profile: retail_lesson22
+model-paths: ['models']
+seed-paths: ['seeds']
+test-paths: ['tests']
+models:
+  retail_lesson22:
+    +materialized: table
+seeds:
+  retail_lesson22:
+    retail_order_items:
+      +column_types:
+        order_item_key: text
+        order_id: text
+        product_id: text
+        line_number: integer
+        quantity: integer
+        unit_price: numeric(10,2)
+    retail_products:
+      +column_types:
+        product_id: text
+        product_name: text

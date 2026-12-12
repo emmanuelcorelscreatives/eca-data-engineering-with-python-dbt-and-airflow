@@ -1,0 +1,14 @@
+{
+  "sample_file": "data/incoming/orders_2026-11-03.csv",
+  "expected_header": [
+    "order_id",
+    "order_line_id",
+    "order_ts_utc",
+    "sku",
+    "quantity",
+    "unit_price_usd",
+    "store_id"
+  ],
+  "warehouse_identity": "retail|retail",
+  "product_api_url": "http://127.0.0.1:8000/v1/products"
+}

@@ -11,6 +11,12 @@ Use run IDs and source fingerprints to prevent a repeated drop from duplicating 
 - [ingestion/retail_orders.csv](resources/01-ingestion-retail_orders.csv) — A small retail drop containing three accepted records and one record retained as a reject.
 - [ingestion/load_demo.py](resources/02-ingestion-load_demo.py) — Runnable Python demonstration of source fingerprinting, per-attempt run IDs, atomic load decisions, persistent counts, and inspectable rejects. Save beside the sample CSV and run from the repository root.
 
+## Complete local practice route
+
+The exact sibling CSV expected by `load_demo.py` is now supplied. See [setup, inputs, expected results and solution](practice/README.md).
+Original wrapped resources remain unchanged. Runtime outcomes for this new route
+are not claimed.
+
 ## Check your understanding
 
 A repeated drop no longer creates another copy of accepted data.

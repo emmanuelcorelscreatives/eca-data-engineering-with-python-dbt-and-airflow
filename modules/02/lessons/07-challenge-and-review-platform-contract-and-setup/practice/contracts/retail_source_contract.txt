@@ -1,0 +1,6 @@
+Retail orders source notice
+Owner: retail operations
+Named drop: orders_2026-10-31.csv
+Approved directory for this drop: data/drops/retail
+Expected full relative path: data/drops/retail/orders_2026-10-31.csv
+Change to investigate: this approved drop directory replaces data/incoming/retail for the named drop.

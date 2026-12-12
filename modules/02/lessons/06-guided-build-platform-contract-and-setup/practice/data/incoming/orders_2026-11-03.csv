@@ -1,0 +1,2 @@
+order_id,order_line_id,order_ts_utc,sku,quantity,unit_price_usd,store_id
+O-1001,1,2026-11-03T12:00:00Z,SKU-001,2,19.95,STORE-01

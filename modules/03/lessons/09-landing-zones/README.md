@@ -14,6 +14,12 @@ Preserve immutable source copies with enough provenance to identify their origin
 - [incoming/page1.json](resources/04-incoming-page1.json) — Synthetic saved response body representing one already-extracted API page.
 - [landing-demo-commands](resources/05-landing-demo-commands.txt) — Run and inspect the three receipts from the retail project directory.
 
+## Complete local practice route
+
+Exact unwrapped incoming payloads now accompany `land.py`. See [setup, inputs, expected results and solution](practice/README.md).
+Original wrapped resources remain unchanged. Runtime outcomes for this new route
+are not claimed.
+
 ## Check your understanding
 
 Every received batch has a preserved copy and a traceable origin.

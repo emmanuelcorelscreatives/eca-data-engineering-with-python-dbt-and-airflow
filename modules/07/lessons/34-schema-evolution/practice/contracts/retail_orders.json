@@ -1,0 +1,7 @@
+{
+  "source": "retail_orders",
+  "contract_version": "1.0",
+  "required": ["order_id", "order_date", "net_amount"],
+  "optional": ["promo_code"],
+  "approved_additions": []
+}
