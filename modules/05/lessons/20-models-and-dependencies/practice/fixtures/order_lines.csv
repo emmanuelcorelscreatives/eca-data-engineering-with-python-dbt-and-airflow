@@ -1,0 +1,5 @@
+order_line_id,order_id,order_date,product_id,quantity,unit_price
+L1,O1,2026-10-01,P10,2,10.00
+L2,O1,2026-10-01,P10,1,10.00
+L3,O2,2026-10-01,P20,3,4.00
+L4,O3,2026-10-02,P10,1,5.00
