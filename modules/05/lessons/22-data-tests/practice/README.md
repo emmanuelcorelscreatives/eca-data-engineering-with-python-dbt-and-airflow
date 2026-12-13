@@ -30,8 +30,13 @@ password in Git, an evidence transcript, or a copied profile.
 
 Use a separate dbt virtual environment, NEVER the Airflow environment. Reuse
 lesson 24's [Python 3.12 dependency lock](../../24-guided-build-dbt-transformations-and-tests/practice/requirements.lock.txt)
-(Core 1.10.23 / postgres adapter 1.10.0). If creating an environment in the tracked
-lesson directory, its lock path is:
+(Core 1.10.23 / postgres adapter 1.10.0).
+
+On Ubuntu 24.04 with the system Python 3.12, install `python3.12-venv`
+on your own training machine if `venv` reports that `ensurepip` is missing
+(or ask your lab administrator). If you already have a separate Python 3.12
+dbt environment matching this lock, activate it and skip this setup block.
+If creating the environment from the tracked practice directory, run:
 
 ```sh
 python3.12 -m venv .venv-dbt

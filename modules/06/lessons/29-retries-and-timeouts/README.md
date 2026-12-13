@@ -15,6 +15,12 @@ the lesson 29 directory with a fresh virtual environment and a new empty local
 PostgreSQL database. The DAG uses the `retail_warehouse` connection and creates
 `retry_demo_accepted`; do not give it access to a production or shared database.
 
+On Ubuntu 24.04 with the system Python 3.12, install `python3.12-venv`
+on your own training machine if `venv` reports that `ensurepip` is missing
+(or ask your lab administrator). An existing isolated Python 3.12 environment
+matching the lesson 42 lock can be used instead; use its executable paths
+in the commands below and still create fresh Airflow metadata.
+
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r ../../../08/lessons/42-guided-build-operations-and-failure-recovery/practice/requirements.lock

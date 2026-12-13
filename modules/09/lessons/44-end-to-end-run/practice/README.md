@@ -49,6 +49,12 @@ lab. From this `practice/` directory:
    graphs are not asserted compatible. Use absolute environment paths when
    invoking the checker; it starts Airflow with a new SQLite metadata home.
 
+On Ubuntu 24.04 with the system Python 3.12, install `python3.12-venv`
+on your own training machine if `venv` reports that `ensurepip` is missing
+(or ask your lab administrator). If both matching locked environments are
+already provided, skip environment creation and use their actual executable
+paths below. Keep Airflow and dbt in separate environments.
+
 ```sh
 python3.12 -m venv .venv-airflow
 .venv-airflow/bin/python -m pip install -r ../../../../08/lessons/42-guided-build-operations-and-failure-recovery/practice/requirements.lock

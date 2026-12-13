@@ -10,6 +10,12 @@ schema, baseline and failure boundary.
 From this `practice/` directory, create a separate environment and install the
 pinned Airflow and PostgreSQL provider dependencies:
 
+On Ubuntu 24.04 with the system Python 3.12, install `python3.12-venv`
+on your own training machine if `venv` reports that `ensurepip` is missing
+(or ask your lab administrator). You can instead activate an existing isolated
+Python 3.12 environment matching `requirements.lock`; still use a fresh
+Airflow home and the disposable database described below.
+
 ```sh
 python3.12 -m venv .venv
 . .venv/bin/activate
