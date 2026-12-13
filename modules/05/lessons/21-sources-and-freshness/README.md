@@ -12,6 +12,12 @@ Declare dbt source inputs and expected availability for the retail drops.
 - [source_freshness_commands](resources/02-source_freshness_commands.txt) — Collects the commands for validating source declarations, inspecting real arrival timestamps and evaluating freshness.
 - [source_freshness_review](resources/03-source_freshness_review.txt) — Supports a quick review of a source declaration before its freshness result is accepted.
 
+## Isolated source-arrival exercise
+
+Use the [opt-in disposable PostgreSQL setup](practice/README.md) to supply the
+exact declared relations and inspect fresh, warning and error ages without real
+pipeline data.
+
 ## Check your understanding
 
 dbt knows which inputs the models depend on and when to expect them.
