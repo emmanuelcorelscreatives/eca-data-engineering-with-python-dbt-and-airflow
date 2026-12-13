@@ -1,0 +1,4 @@
+order_id,customer_id,amount_cents
+O-101,C-1,1250
+O-102,C-1,750
+O-103,C-2,500

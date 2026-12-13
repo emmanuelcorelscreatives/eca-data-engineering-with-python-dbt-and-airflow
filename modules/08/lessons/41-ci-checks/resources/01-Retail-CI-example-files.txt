@@ -25,7 +25,10 @@ def validate_orders(path: Path) -> list[dict[str, str]]:
         raise ValueError('empty orders file')
 
     seen = set()
-    for row in rows:
+    for record_number, row in enumerate(rows, start=2):
+        # DictReader puts overflow cells under None and pads short records with None.
+        if None in row or any(value is None for value in row.values()):
+            raise ValueError(f'wrong number of fields in CSV record {record_number}')
         order_id = row['order_id']
         if not order_id or not row['customer_id']:
             raise ValueError('missing order or customer identifier')
