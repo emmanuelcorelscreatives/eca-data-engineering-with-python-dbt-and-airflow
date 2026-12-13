@@ -1,0 +1,5 @@
+name: retail_lesson23
+version: '1.0.0'
+config-version: 2
+profile: retail_lesson23
+model-paths: ['models']

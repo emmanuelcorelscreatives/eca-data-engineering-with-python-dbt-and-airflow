@@ -1,0 +1,6 @@
+order_line_id,order_id,order_date,currency_code,line_net_amount
+L1,O1,2026-10-01,USD,20.00
+L2,O1,2026-10-01,USD,7.50
+L3,O2,2026-10-01,EUR,9.25
+L4,O3,2026-10-02,USD,5.50
+L5,O4,2026-10-02,EUR,3.00
